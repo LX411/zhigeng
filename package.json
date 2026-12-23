@@ -11,6 +11,7 @@
     "fetch": "node scripts/fetch-candidates.mjs",
     "curate": "node scripts/curate.mjs",
     "daily": "node scripts/daily.mjs",
+    "notify": "node scripts/notify.mjs",
     "smoke": "node scripts/smoke.mjs",
     "test": "node scripts/test.mjs",
     "icons": "python scripts/make_icons.py"
