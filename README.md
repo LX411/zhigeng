@@ -12,6 +12,8 @@
 
 当前内置 **2026-12-16 → 2026-12-23** 的真实内容：8 天、25 条内容、5 条主题线、10 张前情地图，全部带公开来源链接。
 
+**在线地址：<https://lx411.github.io/zhigeng/>** · 源码仓库：<https://github.com/LX411/zhigeng>（公开仓库，GitHub Pages）
+
 ![今日一页](docs/screenshots/today.png)
 
 | 脉络 | 回忆 |
@@ -130,16 +132,22 @@ node scripts/curate.mjs --date 2026-12-24 --force
 
 ### 每天自动跑
 
-`.github/workflows/daily.yml` 已写好：每天 **UTC 23:30（北京时间 07:30）** 跑 `node scripts/daily.mjs`，有新期就 commit `data/digests` 与 `data/index.json`；没有新内容则不提交。
+已启用 GitHub 部署（2026-12-23）：
 
-启用步骤：
+- 公开站点：<https://lx411.github.io/zhigeng/>
+- 公开仓库：<https://github.com/LX411/zhigeng>
+- Actions Secret `DEEPSEEK_API_KEY` 已填入（来自之前授权的 Key，值不会回显，也不在仓库里）
+- Pages Source：GitHub Actions，HTTPS
+- `.github/workflows/daily.yml` 每天 **UTC 23:30（北京时间 07:30）** 跑 `node scripts/daily.mjs`
 
-1. 把本目录推到 GitHub 仓库
-2. Repository **Settings → Secrets and variables → Actions → New repository secret**：`DEEPSEEK_API_KEY`
-3. 运行一次 workflow（Actions → Daily issue → Run workflow）确认产出正常后，它会按 cron 自动跑
-4. **Settings → Pages → Build and deployment → Source: GitHub Actions**。`.github/workflows/pages.yml` 会在 main 的每次 push 时部署整个静态 PWA。
+每日任务流程：抓取 → DeepSeek 策展 → 校验 → commit `data/digests` 与 `data/index.json` → 上传并部署 Pages。**每日 workflow 自己部署 Pages**，因为用 `GITHUB_TOKEN` 做的 push 不会触发另一个 push workflow。
 
-> **安全提示**：`DEEPSEEK_API_KEY` 只放在 GitHub Actions Secret（或本地环境变量）里；不要提交到仓库。之前「小电」桌面宠物里保存的 DPAPI Key 不会自动被本项目读取，需要单独填这里的 Secret。
+- `.github/workflows/pages.yml`：仍是普通 push 到 main（例如改前端、改文案）时的 Pages 发布工作流
+- `.github/workflows/pipeline-smoke.yml`：手动触发；在临时副本里真实 fetch + DeepSeek + 校验，**不提交、不部署**。可通过 `node scripts/smoke.mjs` 在本地做同样的事
+
+如果要重建或换账号：在仓库 **Settings → Secrets and variables → Actions** 加 `DEEPSEEK_API_KEY`，**Settings → Pages → Source** 选 GitHub Actions 即可。
+
+> **安全提示**：`DEEPSEEK_API_KEY` 只放在 GitHub Actions Secret（或本地环境变量）里；仓库和前端都不包含它。后续如需换 Key，在 GitHub Settings → Secrets 更新同名 secret 即可。
 
 ## 为什么不是又一个 RSS 阅读器？
 
@@ -151,7 +159,7 @@ node scripts/curate.mjs --date 2026-12-24 --force
 
 ## 已知边界 / 下一步
 
-- **当前只内置 8 天（演示期）**；自动管线需要 `DEEPSEEK_API_KEY` 和 GitHub Actions Secret 才会真正开始每日更新
+- 在线站点已有 **8 天**内容；每日自动更新已启用，首次定时运行是北京时间 **2026-12-24 07:30** 左右（在那之前当天的最新一期仍是 12-23）
 - 没有账号系统 / 跨设备同步：阅读状态在各浏览器本地；换设备需要重新标记
 - 自动管线靠 RSS / HN / HF 的公开接口，某些源可能变更或限流；失败是非致命的，但可能让当天候选偏少
 - 线程之间的关系：内置内容有手工写的具体 `connections`；自动生成时模型只能在给定的历史 id 里选择关系，可能较保守，不会硬连
@@ -174,11 +182,12 @@ zhigeng/
 │  ├─ serve.mjs                                 # 零依赖本地 HTTP 服务
 │  ├─ build-index.mjs / validate-data.mjs
 │  ├─ fetch-candidates.mjs / curate.mjs / daily.mjs
+│  ├─ smoke.mjs                                  # 临时副本里跑真实 fetch + LLM 冒烟
 │  ├─ lib/feeds.mjs                             # RSS/Atom、HN、HF 解析（零依赖）
 │  ├─ test.mjs                                  # 9 个离线测试
 │  └─ make_icons.py
 ├─ docs/screenshots/
-└─ .github/workflows/daily.yml / pages.yml
+└─ .github/workflows/daily.yml / pages.yml / pipeline-smoke.yml
 ```
 
 ## 测试与已验证
@@ -196,8 +205,11 @@ node scripts/validate-data.mjs
 - 390px 手机视口与 1440px 桌面视口均无横向溢出；日期条和艺术区里的「超出」元素被限制在自身容器/横向滚动条内
 - Service Worker 离线检查通过：首次加载后缓存壳和全部 8 期数据；在浏览器 `Network offline` 下整页重载，仍显示当天主线、3 条信号和 8 个日期，并能切到「脉络」时间线
 - `today.png` / `threads.png` / `recall.png` / `later.png` / `today-mobile.png` 均由实际页面渲染生成
+- **真实管线冒烟通过（2026-12-23）**：`scripts/smoke.mjs` 在临时副本中实际抓取到 89 条候选（RSS 26 / HF Papers 40 / HN 24；1 个 RSS 源失败，非致命），调用 DeepSeek `deepseek-flash` 共 5346 tokens，生成内容并通过全部校验；临时副本已丢弃，未改动线上数据
+- **GitHub Actions 真实冒烟通过**：`Pipeline smoke (no publish)` 手动运行 #1 成功（fetch → curate → validate），证明仓库里的 Secret、Node 24 运行环境和策展代码可用
+- **GitHub Pages 在线验证**：<https://lx411.github.io/zhigeng/>、`data/index.json`、当天 `data/digests/2026-12-23.json` 和 `app.js` 均返回 HTTP 200；线上索引 latest=2026-12-23、8 天、当天主线标题为「Claude Opus 5.6 数据新规：自服务默认保留 30 天」
 
-> 本次交付按照「先不要占网络」的要求，只在本机 `127.0.0.1` 上做构建与验证，**没有实际发起 RSS/HN/HF 抓取或 DeepSeek 请求**。自动抓取解析、离线策展输出结构、失败回滚与 GitHub Actions 配置都已备好；第一次真实运行需要填入 `DEEPSEEK_API_KEY` 并在联网环境下触发。
+> 第一次**定时**运行需要等北京时间 2026-12-24 07:30；本轮已验证的是手动触发的 GitHub Actions live smoke，以及真实 fetch/LLM 在本机的完整成功路径。若 runner 上的外部源临时不可用，当日会失败而不提交半成品。
 
 ## 创作说明
 
