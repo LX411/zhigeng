@@ -8,9 +8,18 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  curate:
+  curate-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -34,6 +43,17 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new issue today (quiet day)."
           else
-            git commit -m "content: daily issue $(date -u +%F)"
-            git push
+            git commit -m "content: daily issue $(TZ=Asia/Shanghai date +%F)"
+            git push origin HEAD:main
           fi
+
+      # Pushes made with the workflow's GITHUB_TOKEN do not trigger other
+      # workflows, so the daily job publishes Pages itself.
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
