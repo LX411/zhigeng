@@ -1,0 +1,72 @@
+[
+  {
+    "id": "transformer",
+    "term": "Transformer / 注意力",
+    "tagline": "让每个 token 自己决定该看谁",
+    "body": "今天几乎所有大语言模型的骨架。Self-attention 让序列里的每个 token 根据相关性去「看」其他 token；也正因如此，上下文翻倍时计算量会越来越贵，催生了后面的线性注意力和 MoE。",
+    "relatedThread": "models"
+  },
+  {
+    "id": "token-context",
+    "term": "Token 与上下文窗口",
+    "tagline": "模型一次能看多少，决定它能干什么",
+    "body": "Token 是模型读写文字的单位，API 账单按输入/输出 token 计。上下文窗口是单次请求能容纳的最大 token 数。窗口大不等于都会用得好：长上下文里找到关键信息、保持一致性同样难。",
+    "relatedThread": "models"
+  },
+  {
+    "id": "pretrain-posttrain",
+    "term": "预训练 → 后训练",
+    "tagline": "先读遍世界，再学会怎么做事",
+    "body": "预训练是在海量文本上学预测下一个 token；后训练（SFT、偏好对齐、RL、工具使用数据）再把「会续写」变成「会执行任务」。Gemini 的复盘和 Claude、Mistral 的迭代，重点都在后训练与评测。",
+    "relatedThread": "models"
+  },
+  {
+    "id": "reasoning",
+    "term": "推理模型 / 测试时计算",
+    "tagline": "答题前先想一会儿",
+    "body": "让模型在给最终答案前生成一段思考（reasoning），用更多推理时算力换取难题上的准确率。代价是更慢、更贵，而且思考 token 也算输出。短任务应当显式关闭思考模式，或用非思考档。",
+    "relatedThread": "models"
+  },
+  {
+    "id": "moe",
+    "term": "MoE 与「激活参数」",
+    "tagline": "总共有 422B，但每个 token 只用 24B",
+    "body": "Mixture-of-Experts 把 FFN 拆成很多专家，路由每个 token 只走其中少数几个。模型总参数可以很大以存知识，但推理计算只看激活参数。看模型别只问「多少 B」，要问「总参数 / 激活参数、激活率」。",
+    "relatedThread": "models"
+  },
+  {
+    "id": "linear-attention",
+    "term": "线性注意力 / 混合架构",
+    "tagline": "不是所有层都要算全量 attention",
+    "body": "标准 softmax attention 的缓存会随上下文线性增长、计算二次增长。线性注意力用固定大小的状态更新记忆，成本更稳定。Mistral 5、Qwen3-Next 等采用少量标准注意力 + 大量线性层的混合架构，在长上下文与吞吐之间折中。",
+    "relatedThread": "models"
+  },
+  {
+    "id": "quantization",
+    "term": "量化",
+    "tagline": "用更低精度存权重，换更少显存和更快速度",
+    "body": "把浮点权重压到 8/4-bit 等格式，让大模型能跑在消费级 GPU 或迷你主机上。量化会损失一点质量，读写方式与硬件支持也很关键；本地跑模型的体验常常取决于量化和内存带宽。",
+    "relatedThread": "models"
+  },
+  {
+    "id": "agent",
+    "term": "Agent / 工具调用",
+    "tagline": "从「会回答」到「能做事」",
+    "body": "把模型放在一个循环里：观察 → 决策 → 调工具 → 看结果 → 再决策。对产品最重要的是边界：超时、费用上限、沙箱与权限。给 agent 更长任务时间，也意味着更大的失控半径。",
+    "relatedThread": "trust"
+  },
+  {
+    "id": "zdr",
+    "term": "ZDR（零数据保留）",
+    "tagline": "不是「不会训练」而已，而是根本不长期存",
+    "body": "Zero Data Retention：服务商承诺不把请求/响应持久化，通常只覆盖特定企业端点或审核通过的 provider，不是所有免费计划都一样。看 API 条款时，把数据保留、训练用途、地区与审计范围拆开问。",
+    "relatedThread": "trust"
+  },
+  {
+    "id": "routing",
+    "term": "模型路由",
+    "tagline": "简单请求别都用最贵的模型",
+    "body": "用规则或小模型判断请求难易，再把它送到不同价位的模型：规划交给旗舰，批量分类/提取交给 Flash。它是 Agent 降本最直接的手段，也让「一整个模型档位组合」比单个 SOTA 分数更有意义。",
+    "relatedThread": "models"
+  }
+]

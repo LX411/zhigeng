@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-18",
+  "masthead": "大模型的效率账",
+  "deck": "Mistral 5 不是「更大的 Transformer」：它把线性注意力、稀疏注意力和 MoE 拼成一台更省算力的机器。",
+  "lead": {
+    "id": "d2026-12-18-mistral-5-architecture",
+    "kicker": "模型架构 · Mistral",
+    "title": "Mistral 5 架构拆解：422B 只激活 24B，混合注意力把长上下文变便宜",
+    "sourceName": "Sebastian Raschka · Ahead of AI",
+    "sourceUrl": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+    "sourceDate": "2026-12-18",
+    "hook": "Mistral 5 Flash / Nano 不是简单的参数堆叠：它把线性注意力、稀疏注意力和 MoE 拼成一台更省算力的机器。",
+    "readMinutes": 4,
+    "bullets": [
+      "Mistral 5 Flash 总参数 422B、每 token 激活约 24B；Nano 总参数 95B、激活约 7B。两者与 NVIDIA Nemotron 团队共同预训练，再由 Mistral 做后训练。",
+      "Flash 有 52 个 decoder block：40 层 Gated DeltaProduct 线性注意力 + 12 层稀疏 multi-query attention；每个 query 最多看 2048 个 token 位置。",
+      "Shortcut Latent MoE：被路由的 10 个 expert 直接拿 attention 之前的输入并行计算，只有 shared expert 要等 attention 输出，减少串行等待。",
+      "Raschka 在 DGX Spark 上把 Nano 4-bit 跑到约 22 tokens/s；Artificial Analysis 的 Intelligence Index 上 Flash 40.38、DeepSeek V4.1 Flash 1214 为 40.64，几乎持平（不同 harness 与上下文压缩会明显改变排名）。"
+    ],
+    "background": "标准 Transformer 的注意力计算随上下文长度呈平方增长。2025–2026 年一大波模型转向混合架构：只保留少量标准 softmax attention，其余层用线性注意力/状态空间层，再叠加 MoE。Mistral 5 把 NVIDIA Nemotron 团队的成果带进了欧洲模型，是这条路线的新样本。",
+    "whyMatters": "看模型发布别只看 benchmark。总参数/激活比、注意力结构、KV 缓存、量化与硬件适配，才是价格、吞吐和「长上下文是否真能用」的决定因素。",
+    "evidence": "Flash 的注意力很稀疏：1M 上下文里每个 query 只直接看约 2048 个 token，约 0.2%——但仍需保留 KV cache 供后续 token 使用。",
+    "tags": ["Mistral", "MoE", "线性注意力"],
+    "threads": ["models"],
+    "connections": [],
+    "concept": {
+      "term": "混合线性注意力（Hybrid Linear Attention）",
+      "definition": "把大部分层换成带固定大小状态的线性注意力或状态空间层，只保留少数标准 softmax attention。KV cache 与长上下文成本因此下降。",
+      "example": "Mistral 5 Nano 的 40 个 decoder block 里，有 32 层用 Gated DeltaProduct 线性注意力，只有 8 层用 softmax attention。"
+    },
+    "recall": {
+      "question": "Mistral 5 Flash 的总参数和每 token 激活参数大约是多少？",
+      "answer": "总参数 422B，每 token 约激活 24B。",
+      "hint": "名字里的 422B-A24B 就是答案。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-18-keycloak-cve",
+      "title": "Keycloak 高危认证绕过（CVE-2026-127227，CVSS 9.6）：有公开 PoC，尽快打补丁",
+      "sourceName": "NVD",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+      "sourceDate": "2026-12-18",
+      "oneLiner": "身份联邦（identity brokering）流程的认证会话状态校验有缺陷：攻击者能用自己合法的 federated 账号接管其他本地账号，包括管理员，无需对方密码或 MFA。",
+      "detail": "Keycloak 是很多企业内部单点登录（SSO）的底座，Red Hat Single Sign-On 同样受影响，已有公开 PoC。先看版本和官方通告；暂时不能升级的话，限制外部 IdP 登录。",
+      "tags": ["Keycloak", "CVE", "SSO"],
+      "threads": ["security"]
+    },
+    {
+      "id": "d2026-12-18-ai-benchmarks",
+      "title": "「Lies, damned lies, and AI benchmarks」：别让榜单替你选模型",
+      "sourceName": "Hamel Husain",
+      "sourceUrl": "https://hamel.dev/blog/posts/benchmarks/",
+      "sourceDate": "2026-12-18",
+      "oneLiner": "Hamel Husain 写了一篇关于 AI benchmark 的长文：脱离真实任务与评测 harness 的单一分数，很容易误导选型。",
+      "detail": "榜单是线索，不是结论。更靠谱的做法是拿你自己的 20–50 个真实任务做小评测；同一模型换了 harness、上下文压缩、工具集，名次就可能翻转。",
+      "tags": ["评测", "方法"],
+      "threads": ["models", "devtools"]
+    }
+  ]
+}

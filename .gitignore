@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# Raw candidates are working files; only the curated digest is committed.
+data/candidates/
+
+# Local screenshots / browser artifacts
+docs/.tmp/

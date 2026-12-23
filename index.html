@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="知更：每天一页，值得知道的 AI 与软件前沿。少一点信息流，多一点真正记住的知识。">
+  <meta name="theme-color" content="#e8623a">
+  <meta name="color-scheme" content="light dark">
+  <title>知更 · 每日 AI 与软件前沿</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (() => {
+      try {
+        const raw = localStorage.getItem('zhigeng.v1');
+        const state = raw ? JSON.parse(raw) : null;
+        if (state && (state.theme === 'light' || state.theme === 'dark')) {
+          document.documentElement.dataset.theme = state.theme;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        } else {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到内容</a>
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+    <span class="grain"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#today" aria-label="知更首页">
+      <svg class="brand-bird" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#e8623a"/>
+        <path d="M14.5 37.5c5.5-4.8 12.8-5.6 18.5-1.8 4.9-6.2 13-7.2 18.7-2.5.4 11.6-7.5 19.2-19.7 19.2-8.2 0-14.9-5.2-17.5-14.9Z" fill="#fff5df"/>
+        <circle cx="42" cy="29.4" r="3.1" fill="#1d2926"/>
+        <path d="m47 32.4 8.4 4.1-8.3 2.2Z" fill="#ffc85a"/>
+        <path d="M18 41.2c6.3 2.3 12 1.2 17.3-3.2" fill="none" stroke="#e8623a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M24 24.7c-2.8-3.9-6.5-5.8-10.9-5.9 3.2 1.3 5.5 3.2 6.9 5.9" fill="#fff5df"/>
+      </svg>
+      <span class="brand-copy">
+        <span class="brand-name">知更</span>
+        <span class="brand-sub">ZHIGENG · DAILY SIGNAL</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" data-nav="today" href="#today">今天</a>
+      <a class="nav-link" data-nav="thread" href="#thread/models">脉络</a>
+      <a class="nav-link" data-nav="recall" href="#recall">回忆</a>
+      <a class="nav-link" data-nav="later" href="#later">补课</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="top-pill" id="primer-top" type="button" aria-haspopup="dialog">前情地图</button>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换日间 / 夜间主题" title="切换日间 / 夜间主题">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+      <span class="streak-chip" id="streak-chip" title="在知更标记读完一张卡，就算来过一天">
+        <span class="streak-fire" aria-hidden="true">✺</span>
+        <span id="streak-count">0</span><span class="streak-unit">天</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="page" id="app" tabindex="-1">
+    <section class="boot-screen" aria-live="polite">
+      <div class="boot-bird" aria-hidden="true">◐</div>
+      <p>知更正在叼来今天的这一页…</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="移动端导航">
+    <a class="bottom-link" data-nav="today" href="#today"><span class="bottom-glyph" aria-hidden="true">◐</span><span>今天</span></a>
+    <a class="bottom-link" data-nav="thread" href="#thread/models"><span class="bottom-glyph" aria-hidden="true">⌁</span><span>脉络</span></a>
+    <a class="bottom-link" data-nav="recall" href="#recall"><span class="bottom-glyph" aria-hidden="true">◇</span><span>回忆</span></a>
+    <a class="bottom-link" data-nav="later" href="#later"><span class="bottom-glyph" aria-hidden="true">＋</span><span>补课</span></a>
+  </nav>
+
+  <dialog class="sheet-dialog" id="item-dialog" aria-labelledby="item-dialog-title">
+    <div id="item-dialog-body"></div>
+  </dialog>
+
+  <dialog class="sheet-dialog primer-dialog" id="primer-dialog" aria-labelledby="primer-title">
+    <div class="dialog-inner" id="primer-dialog-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

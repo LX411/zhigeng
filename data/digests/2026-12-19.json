@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-19",
+  "masthead": "快，是新的智能",
+  "deck": "Gemini Helium：Google 想把前沿能力做成高吞吐的日用模型。",
+  "lead": {
+    "id": "d2026-12-19-gemini-helium",
+    "kicker": "AI 模型 · Google",
+    "title": "Gemini Helium：Google 的新效率模型，瞄准高并发、低延迟和子代理",
+    "sourceName": "Google Blog",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "sourceDate": "2026-12-19",
+    "hook": "不是每个任务都需要最贵的大模型。Helium 想成为那个「够聪明又便宜」的默认选项。",
+    "readMinutes": 3,
+    "bullets": [
+      "Google 把 Gemini Helium 描述为兼具前沿智能、速度和效率的模型，面向 high-volume 工作负载、并行子代理和日常复杂任务。",
+      "官方称 Helium 在各个 thinking level 下的 Artificial Analysis Intelligence Index 都高于 Hydrogen，适合把延迟敏感的路由和高吞吐任务从旧 Flash 迁移过来。",
+      "Model card 写明知识截止为 2026 年 3 月；高思考等级下可能更慢，也可能为了效果使用更多 token。"
+    ],
+    "background": "到 2026 年底，模型竞争从「一个最强模型」变成「一整个档位组合」：旗舰解难题，Flash / Nano / Helium 承担高频调用。选对档位，比只看排行榜更能决定账单。",
+    "whyMatters": "如果你在做 Agent，最现实的降本方式是按任务难度路由模型：规划给旗舰，抽取/格式化/分类给 Helium 这类效率档。全用旗舰，才是在为用不到的智能付费。",
+    "evidence": "Google 的定位句：best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.",
+    "tags": ["Google", "Gemini", "效率模型"],
+    "threads": ["models"],
+    "connections": [
+      { "id": "d2026-12-16-gemini-decision-2", "note": "三天前的 Decision 2 也是「把模型从聊天切到具体业务动作」，Helium 补的是高吞吐这一档。" }
+    ],
+    "concept": {
+      "term": "模型路由（Model Routing）",
+      "definition": "用规则或小模型判断请求难度，把它送到贵、便宜不同的模型；在 Agent 里常按子任务分配。",
+      "example": "规划交给旗舰，检索、分类、格式化交给 Flash 或 Helium。"
+    },
+    "recall": {
+      "question": "Gemini Helium 主打哪类负载？",
+      "answer": "高吞吐、延迟敏感、需要并行子代理的负载。",
+      "hint": "看标题里的 high-volume / low-latency。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-19-gpt-live-12",
+      "title": "GPT‑Live‑1.2：语音模型开始原生支持全双工视频",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "sourceDate": "2026-12-19",
+      "oneLiner": "ChatGPT 可以一边听、一边说、一边看摄像头或共享屏幕；OpenAI 称 GPT‑Live‑1.2 是它迄今最聪明、语音最自然的语音模型。",
+      "detail": "全双工视频适合逐步排障指导、看着画面给反馈和文字翻译。多模态交互的门槛继续下降，对语音 Agent 和实时助手是重要一步。",
+      "tags": ["OpenAI", "多模态", "实时语音"],
+      "threads": ["models"]
+    },
+    {
+      "id": "d2026-12-19-anthropic-rattle",
+      "title": "Anthropic 开源 Rattle 仓库：把可验证解析器带进讨论",
+      "sourceName": "GitHub · anthropics/rattle",
+      "sourceUrl": "https://github.com/anthropics/rattle",
+      "sourceDate": "2026-12-19",
+      "oneLiner": "Anthropic 开源了 Rattle 语言仓库，Hacker News 当天立刻展开「可验证解析器是否真的更安全」的讨论，并很快出现了针对它的 bug 分析。",
+      "detail": "这更像是一堂公开的「形式化验证 vs 工程现实」课：可验证保证覆盖的是模型/规范，不是证明包了一层就绝对不出 bug。",
+      "tags": ["Anthropic", "形式化验证", "编程语言"],
+      "threads": ["devtools"]
+    }
+  ]
+}

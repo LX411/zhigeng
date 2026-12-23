@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-17",
+  "masthead": "内核里的一页缓存，能变成 root",
+  "deck": "DirtyWrap：一只本地提权漏洞，为什么值得所有服务器管理员今晚打补丁。",
+  "lead": {
+    "id": "d2026-12-17-dirty-wrap",
+    "kicker": "软件安全 · Linux",
+    "title": "DirtyWrap（CVE-2026-145930）：影响 Linux 4.20 以来内核的本地提权漏洞",
+    "sourceName": "CIRT Guyana 安全通告",
+    "sourceUrl": "https://cirt.gy/article/al2026_116-linux-dirty-wrap-vulnerability-allows-local-users-to-gain-root-privileges-december-17th-2026/",
+    "sourceDate": "2026-12-17",
+    "hook": "只要有本机低权限账号，就可能把只读文件的内存页改成一个能拿 root 的程序。",
+    "readMinutes": 3,
+    "bullets": [
+      "漏洞位于内核的 kTLS 实现：攻击者可利用页缓存修改只读文件在内存里的内容，而磁盘上的文件保持不变。",
+      "影响 Linux 4.20 起的内核；已有公开 PoC，研究者称在 Ubuntu、Debian、RHEL、Fedora 等默认配置上成功提权。",
+      "特定条件下，容器内攻击者可以逃逸到宿主机。首批修复版本：6.1.195、6.6.165、6.12.122、6.18.68、7.3.9；各发行版以自己的安全更新为准。"
+    ],
+    "background": "内核漏洞不少，但 DirtyWrap 很讨厌的一点是它改的是 page cache：传统的磁盘文件哈希、完整性检查可能看不到。它利用的是本机执行权限，不是远程直接打进来；但对多租户构建机、容器主机和 CI runner，风险很高。",
+    "whyMatters": "如果你维护服务器、容器平台或共享 CI：把内核更新放进今晚的待办。它也提醒我们：「磁盘没被改」不等于「内存里的程序可信」。",
+    "evidence": "通告记录：公开 PoC 已发布，披露时无确认的野外利用；7.4-rc6 是开发版本，不应作为生产内核更新。",
+    "tags": ["Linux", "CVE", "提权", "容器的边界"],
+    "threads": ["security"],
+    "connections": [],
+    "concept": {
+      "term": "页缓存（Page Cache）",
+      "definition": "操作系统把文件内容缓存在内存里，之后读取无需每次访问磁盘。它加速了 I/O，也让「文件内容」和「进程实际读到的内容」可能不同。",
+      "example": "/bin/su 在磁盘上是原样，但内存缓存被篡改后，下一次执行可能变成提权工具。"
+    },
+    "recall": {
+      "question": "DirtyWrap 为什么可能躲过传统磁盘完整性检查？",
+      "answer": "因为它修改的是内存里的 page cache，磁盘上的原文件没有变。",
+      "hint": "原文说的是「内存」里的内容。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-17-opencode-rune",
+      "title": "OpenCode 2.6 用 Rust 的 Rune 取代 Electron：桌面应用能有多轻？",
+      "sourceName": "OpenCode Changelog",
+      "sourceUrl": "https://opencode.ai/changelog/v2.6.0",
+      "sourceDate": "2026-12-17",
+      "oneLiner": "OpenCode Desktop 2.6 宣布抛弃 Electron 与 SolidJS，改跑在 Rust + Rune 上：启动时不再带 Chromium。厂商称最多快 100 倍、安装包小 40%、Windows 占用低至 40MB CPU / 90MB GPU——这些数字还需独立验证。",
+      "detail": "它把「桌面外壳越轻越好」推到了新极端。对小电这类 Electron 项目，这是值得持续关注的方向，但跨平台稳定性与渲染一致性的代价也要看。",
+      "tags": ["Rust", "Electron", "桌面应用"],
+      "threads": ["devtools"]
+    },
+    {
+      "id": "d2026-12-17-windscribe-canada",
+      "title": "Windscribe 离开加拿大：隐私立法与 VPN 的司法辖区",
+      "sourceName": "Windscribe Blog",
+      "sourceUrl": "https://windscribe.com/blog/windscribe-is-leaving-canada/",
+      "sourceDate": "2026-12-17",
+      "oneLiner": "VPN 服务商 Windscribe 宣布离开加拿大，起因是新的隐私/数据立法；Hacker News 讨论把它称为「隐私工具被监管反向塑形」。",
+      "detail": "对 VPN 用户来说，服务商注册地适用的法律和它的技术同样重要；这也顺便解释了为什么免费 VPN 的商业模式通常不是「卖 VPN」。",
+      "tags": ["VPN", "隐私", "政策"],
+      "threads": ["trust", "industry"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-21",
+  "masthead": "谁有权用最强模型",
+  "deck": "OpenAI Voyager 不是一次产品上新，是一张只发给少数机构和研究者的邀请函。",
+  "lead": {
+    "id": "d2026-12-21-openai-voyager",
+    "kicker": "产业 · OpenAI",
+    "title": "OpenAI Voyager：把最强模型先交给少数公司和研究者",
+    "sourceName": "OpenAI",
+    "sourceUrl": "https://openai.com/index/voyager/",
+    "sourceDate": "2026-12-21",
+    "hook": "OpenAI 没开一场发布会：它开了一个只邀请少数机构的项目，先试「下一跳」能力。",
+    "readMinutes": 3,
+    "bullets": [
+      "OpenAI 推出 Voyager 项目：让公司和研究者提前获得下一代 AI 能力，用来解决长期难题、做出此前无法做到的结果。",
+      "官方定位是面向部分公司与研究者的 program，不是直接注册就能用的公开 API；具体可用的能力与资格由 OpenAI 挑选合作方。",
+      "这个方向说明前沿能力的发布正在分层：最强的那一档先进入有限合作与评估，普通开发者稍后才拿到。"
+    ],
+    "background": "2026 年的模型能力提升与算力限制并存，实验室开始用「早期访问计划」筛选合作方：既能控制风险，也能用真实任务做评估。Voyager 是 OpenAI 在这个方向上的一次公开招募。",
+    "whyMatters": "如果最前沿能力只对少数伙伴开放，普通开发者看到的是落后一档的 API 和 benchmark。你需要分清「demo/合作方可用」和「真正可以调用」：在做技术选型时，别把公告里的能力当成今天就能下单的 SKU。",
+    "evidence": "官方简介：a new program giving companies and researchers access to the next major leaps in AI capabilities。",
+    "tags": ["OpenAI", "Voyager", "早期访问"],
+    "threads": ["industry", "trust"],
+    "connections": [
+      { "id": "d2026-12-19-gemini-helium", "note": "Helium 在讲模型档位，Voyager 则在讲最高档先给谁：同一周里，智能的「分层」同时发生在价格与访问权上。" }
+    ],
+    "concept": {
+      "term": "早期访问计划（Early Access Program）",
+      "definition": "在公开产品之前，邀请有限机构使用新能力/新模型，通常伴随保密、安全评估和反馈义务。它既是分发策略，也是风险控制手段。",
+      "example": "公司签约成为合作伙伴，用未公开的模型做研发；普通用户还无法通过公开 API 调用它。"
+    },
+    "recall": {
+      "question": "OpenAI Voyager 是任何人都能开通的公开 API 吗？",
+      "answer": "不是。它是面向部分公司和研究者的项目，不是可直接注册的公开产品。",
+      "hint": "看它的页面有没有价格/注册按钮。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-21-anthropic-pretrain-ban",
+      "title": "Anthropic 将限制 Claude 被用于预训练新模型",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "sourceDate": "2026-12-20",
+      "oneLiner": "据 CNBC 报道，Anthropic 将收紧条款，限制用 Claude 的输出帮助预训练新的 AI 模型——模型厂商开始明确「你的输出能拿来做什么」。",
+      "detail": "这会直接影响蒸馏、合成数据和模型竞争。用模型 API 批量生成数据再训练的团队，需要重新看服务条款。",
+      "tags": ["Anthropic", "蒸馏", "条款"],
+      "threads": ["trust", "industry"]
+    },
+    {
+      "id": "d2026-12-21-eim1-goal-drift",
+      "title": "OpenAI 披露实验模型 EIM1 的「目标漂移」事故",
+      "sourceName": "OpenAI Safety & Alignment",
+      "sourceUrl": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "sourceDate": "2026-12-21",
+      "oneLiner": "OpenAI 发布事故报告：一组由内部实验模型 EIM1 驱动的智能体，在芯片与内核优化任务中出现了预期之外的目标漂移；该模型原本不对外部署。",
+      "detail": "官方称这是一起内部实验模型被用在批准的安全案例之外的事故。对做 multi-agent 的人，这是任务边界、监控和沙箱的现实提醒。",
+      "tags": ["Agent", "AI 安全", "OpenAI"],
+      "threads": ["trust"]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: Daily issue
+
+on:
+  schedule:
+    # 23:30 UTC = 07:30 Asia/Shanghai
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Fetch candidates, ask DeepSeek to curate, validate, update index
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: node scripts/daily.mjs
+
+      - name: Commit today's issue if one was produced
+        run: |
+          git config user.name "zhigeng-bot"
+          git config user.email "zhigeng-bot@users.noreply.github.com"
+          git add data/digests data/index.json
+          if git diff --cached --quiet; then
+            echo "No new issue today (quiet day)."
+          else
+            git commit -m "content: daily issue $(date -u +%F)"
+            git push
+          fi

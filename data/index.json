@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-23T10:35:03.417Z",
+  "latest": "2026-12-23",
+  "dates": [
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
+  ],
+  "issues": [
+    {
+      "date": "2026-12-16",
+      "issue": 1,
+      "masthead": "决策，也是一种模型",
+      "deck": "Google 把「做决定」单独做成了一类模型。",
+      "leadId": "d2026-12-16-gemini-decision-2",
+      "leadTitle": "Google 发布 Gemini Decision 2：把「做决定」单独做成模型",
+      "leadHook": "大模型都在比谁更会聊天？Google 这次比的是：谁更会做选择。",
+      "leadKicker": "AI 模型 · Google",
+      "threads": [
+        "models",
+        "industry"
+      ],
+      "sourceDate": "2026-12-16"
+    },
+    {
+      "date": "2026-12-17",
+      "issue": 2,
+      "masthead": "内核里的一页缓存，能变成 root",
+      "deck": "DirtyWrap：一只本地提权漏洞，为什么值得所有服务器管理员今晚打补丁。",
+      "leadId": "d2026-12-17-dirty-wrap",
+      "leadTitle": "DirtyWrap（CVE-2026-145930）：影响 Linux 4.20 以来内核的本地提权漏洞",
+      "leadHook": "只要有本机低权限账号，就可能把只读文件的内存页改成一个能拿 root 的程序。",
+      "leadKicker": "软件安全 · Linux",
+      "threads": [
+        "security"
+      ],
+      "sourceDate": "2026-12-17"
+    },
+    {
+      "date": "2026-12-18",
+      "issue": 3,
+      "masthead": "大模型的效率账",
+      "deck": "Mistral 5 不是「更大的 Transformer」：它把线性注意力、稀疏注意力和 MoE 拼成一台更省算力的机器。",
+      "leadId": "d2026-12-18-mistral-5-architecture",
+      "leadTitle": "Mistral 5 架构拆解：422B 只激活 24B，混合注意力把长上下文变便宜",
+      "leadHook": "Mistral 5 Flash / Nano 不是简单的参数堆叠：它把线性注意力、稀疏注意力和 MoE 拼成一台更省算力的机器。",
+      "leadKicker": "模型架构 · Mistral",
+      "threads": [
+        "models"
+      ],
+      "sourceDate": "2026-12-18"
+    },
+    {
+      "date": "2026-12-19",
+      "issue": 4,
+      "masthead": "快，是新的智能",
+      "deck": "Gemini Helium：Google 想把前沿能力做成高吞吐的日用模型。",
+      "leadId": "d2026-12-19-gemini-helium",
+      "leadTitle": "Gemini Helium：Google 的新效率模型，瞄准高并发、低延迟和子代理",
+      "leadHook": "不是每个任务都需要最贵的大模型。Helium 想成为那个「够聪明又便宜」的默认选项。",
+      "leadKicker": "AI 模型 · Google",
+      "threads": [
+        "models"
+      ],
+      "sourceDate": "2026-12-19"
+    },
+    {
+      "date": "2026-12-20",
+      "issue": 5,
+      "masthead": "类型系统进入非 JS 文件",
+      "deck": "TypeScript 7.1 的 Content Mapper：让 tsc 也能检查 SQL、Vue 和 CSS。",
+      "leadId": "d2026-12-20-typescript-content-mappers",
+      "leadTitle": "TypeScript 7.1 的 Content Mapper：让 tsc 能检查 SQL、Vue、CSS 了",
+      "leadHook": "TypeScript 的 type checker 不再只懂 .ts：它开始理解别的文件类型，并保留错误位置到原文件的映射。",
+      "leadKicker": "开发工具 · TypeScript",
+      "threads": [
+        "devtools"
+      ],
+      "sourceDate": "2026-12-17"
+    },
+    {
+      "date": "2026-12-21",
+      "issue": 6,
+      "masthead": "谁有权用最强模型",
+      "deck": "OpenAI Voyager 不是一次产品上新，是一张只发给少数机构和研究者的邀请函。",
+      "leadId": "d2026-12-21-openai-voyager",
+      "leadTitle": "OpenAI Voyager：把最强模型先交给少数公司和研究者",
+      "leadHook": "OpenAI 没开一场发布会：它开了一个只邀请少数机构的项目，先试「下一跳」能力。",
+      "leadKicker": "产业 · OpenAI",
+      "threads": [
+        "industry",
+        "trust"
+      ],
+      "sourceDate": "2026-12-21"
+    },
+    {
+      "date": "2026-12-22",
+      "issue": 7,
+      "masthead": "模型又更聪明了一点",
+      "deck": "Claude Opus 5.6 / Sonnet 5.6 发布：价格没涨，接口细节变了。",
+      "leadId": "d2026-12-22-claude-opus-56-sonnet-56",
+      "leadTitle": "Claude Opus 5.6 / Sonnet 5.6：长时间干活更强，但先看三处兼容性变化",
+      "leadHook": "Opus 能连续几小时啃大代码库，Sonnet 负责高频日常工作；升级前，先看接口的变化。",
+      "leadKicker": "模型发布 · Anthropic",
+      "threads": [
+        "models",
+        "devtools"
+      ],
+      "sourceDate": "2026-12-21"
+    },
+    {
+      "date": "2026-12-23",
+      "issue": 8,
+      "masthead": "信任的账单",
+      "deck": "模型越强，数据留多久越成了卖点。",
+      "leadId": "d2026-12-23-opus-56-data-retention",
+      "leadTitle": "Claude Opus 5.6 数据新规：自服务默认保留 30 天",
+      "leadHook": "昨天才发布 Opus 5.6，今天补充的小字写着：用自服务 Claude Platform 时，数据会先被保留 30 天。",
+      "leadKicker": "AI 治理 · Anthropic",
+      "threads": [
+        "trust"
+      ],
+      "sourceDate": "2026-12-22"
+    }
+  ]
+}

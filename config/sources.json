@@ -1,0 +1,30 @@
+{
+  "hn": {
+    "minPoints": 70,
+    "maxCandidates": 60
+  },
+  "hfDailyPapers": true,
+  "rss": [
+    { "name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "weight": 5 },
+    { "name": "Anthropic News", "url": "https://www.anthropic.com/news/rss.xml", "weight": 5 },
+    { "name": "Google DeepMind Blog", "url": "https://deepmind.google/blog/rss.xml", "weight": 5 },
+    { "name": "Google AI Blog", "url": "https://blog.google/technology/ai/rss/", "weight": 4 },
+    { "name": "Microsoft TypeScript Blog", "url": "https://devblogs.microsoft.com/typescript/feed/", "weight": 4 },
+    { "name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "weight": 4 },
+    { "name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "weight": 4 },
+    { "name": "GitHub Blog", "url": "https://github.blog/feed/", "weight": 3 },
+    { "name": "Cloudflare Blog", "url": "https://blog.cloudflare.com/rss/", "weight": 4 }
+  ],
+  "trustedDomains": [
+    "openai.com", "anthropic.com", "claude.com", "deepmind.google", "blog.google",
+    "mistral.ai", "huggingface.co", "github.com", "microsoft.com", "devblogs.microsoft.com",
+    "openrouter.ai", "nvd.nist.gov", "cirt.gy", "kimi.com", "mozilla.org", "google.com"
+  ],
+  "priorityKeywords": [
+    "ai", "llm", "model", "models", "agent", "agents", "reasoning", "context", "transformer", "open-source",
+    "open source", "inference", "benchmark", "release", "typescript", "rust", "kernel",
+    "security", "cve", "browser", "compiler", "gpu", "token", "claude", "gemini", "gpt",
+    "openai", "anthropic", "mistral", "deepseek", "qwen", "kimi", "linux", "software",
+    "programming", "editor", "vscode", "database", "sql", "api", "electron", "webgl", "webgpu"
+  ]
+}

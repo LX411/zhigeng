@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-16",
+  "masthead": "决策，也是一种模型",
+  "deck": "Google 把「做决定」单独做成了一类模型。",
+  "lead": {
+    "id": "d2026-12-16-gemini-decision-2",
+    "kicker": "AI 模型 · Google",
+    "title": "Google 发布 Gemini Decision 2：把「做决定」单独做成模型",
+    "sourceName": "Google Blog",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+    "sourceDate": "2026-12-16",
+    "hook": "大模型都在比谁更会聊天？Google 这次比的是：谁更会做选择。",
+    "readMinutes": 3,
+    "bullets": [
+      "Gemini Decision 2 定位为「前沿决策模型」，Google 称其在 Artificial Analysis Decision Index 上领先，并比上一代 Decision 1 更快。",
+      "原生支持文本、图像、音频、视频和 PDF 输入，强调长上下文与多模态的准确度。",
+      "通过 Google AI Studio 的 Gemini Decisions API 提供，商业版为 public preview；发布时标价为每 100 万输入 token $0.10，输出 token 标价 $0。"
+    ],
+    "background": "过去两年大模型的主战场是聊天和写代码。但很多企业场景真正需要的不是一个回答，而是一个可执行的选择：审批、路由、报价、风控。Decision 2 就是为这种「输出一个决定」的场景单独优化的模型。",
+    "whyMatters": "当模型按「决策次数」而不是「聊了多少 token」计费，Agent 与工作流的成本结构会变。这也是模型厂商从通用聊天走向垂直能力层的一个信号。",
+    "evidence": "官方定位：a frontier decision model；重点指标是决策质量、原生多模态准确度与速度。",
+    "tags": ["Google", "Gemini", "决策模型"],
+    "threads": ["models", "industry"],
+    "connections": [],
+    "concept": {
+      "term": "决策模型（Decision Model）",
+      "definition": "不生成一段长回答，而是针对给定上下文输出一个选择、分类或评分。它更像可调用的业务决策函数。",
+      "example": "把工单路由到哪个队列、给几个候选报价排序、判断一张单据该不该通过。"
+    },
+    "recall": {
+      "question": "Gemini Decision 2 和普通聊天模型的目标有什么不同？",
+      "answer": "它优化的是做出选择/决策，而不是生成长文本。",
+      "hint": "想想「输出一句话」和「输出一个决定」。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-16-protect-open-models",
+      "title": "一封写给美国国会的公开信：保护开源与开放权重 AI",
+      "sourceName": "Open Intelligence Foundation",
+      "sourceUrl": "https://openintelligence.foundation/protect-open-models/",
+      "sourceDate": "2026-12-16",
+      "oneLiner": "Open Intelligence Foundation 发起公开信，呼吁保护开源与开放权重 AI，避免把开发者可用的本地模型收进过紧的监管——当天 Hacker News 热度最高的故事。",
+      "detail": "开放权重模型决定了很多团队是否还能本地推理、微调和控制成本。信的具体倡议与影响还未落地，但「开源 AI 是否会被过度限制」已经进入政策议程。",
+      "tags": ["开源", "政策"],
+      "threads": ["trust", "industry"]
+    },
+    {
+      "id": "d2026-12-16-openpilot-1",
+      "title": "openpilot 1.0：开源驾驶辅助的大版本更新",
+      "sourceName": "comma.ai Blog",
+      "sourceUrl": "https://blog.comma.ai/openpilot1.0/",
+      "sourceDate": "2026-12-16",
+      "oneLiner": "comma.ai 发布 openpilot 1.0，开源驾驶辅助项目迎来了大版本；端侧感知与车控软件仍是开源机器人里最激进的试验之一。",
+      "detail": "它是驾驶辅助而不是「自动驾驶」；值得看的是软件架构、端侧推理与社区硬件路线，以及开源能否支撑安全关键系统。",
+      "tags": ["开源", "机器人"],
+      "threads": ["industry", "devtools"]
+    }
+  ]
+}

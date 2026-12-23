@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-20",
+  "masthead": "类型系统进入非 JS 文件",
+  "deck": "TypeScript 7.1 的 Content Mapper：让 tsc 也能检查 SQL、Vue 和 CSS。",
+  "lead": {
+    "id": "d2026-12-20-typescript-content-mappers",
+    "kicker": "开发工具 · TypeScript",
+    "title": "TypeScript 7.1 的 Content Mapper：让 tsc 能检查 SQL、Vue、CSS 了",
+    "sourceName": "Microsoft TypeScript Blog",
+    "sourceUrl": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+    "sourceDate": "2026-12-17",
+    "hook": "TypeScript 的 type checker 不再只懂 .ts：它开始理解别的文件类型，并保留错误位置到原文件的映射。",
+    "readMinutes": 3,
+    "bullets": [
+      "TypeScript 7.1 引入 Content Mappers：第三方包可以把 .sql、.vue、.css 等非标准源文件翻译成 tsc 能分析的表示，同时维护到原文件的源码映射。",
+      "因此类型检查、诊断与编辑器跳转可以覆盖以前要靠各自插件/独立语言服务器处理的文件，等于把框架文件接进 TypeScript 的类型系统。",
+      "安全注意：mapper 不是纯声明，它能执行外部代码。CLI 需要显式 `--runExternalCode`，编辑器里需要工作区信任与权限控制。7.1 同时带来性能和内存改善，并发布实验性 WASM 包。"
+    ],
+    "background": "过去 Vue、Svelte、SQL 等文件各有各的语言服务，TypeScript 只覆盖纯 TS/JS。Content Mapper 把「翻译成 TS」做成官方扩展点，可能改变前端 monorepo 和全栈项目的类型检查方式：一个 tsc 管更多文件。",
+    "whyMatters": "少一套工具链、让编辑器与 CI 用同一个类型检查器，是开发者体验层面的基础变化。但它也把供应链风险带进了编译器插件：能跑代码的 mapper 必须当依赖来审计。",
+    "evidence": "Hacker News 讨论标题直接说：TypeScript's new Content Mapper API is a big deal。",
+    "tags": ["TypeScript", "编译器", "前端"],
+    "threads": ["devtools"],
+    "connections": [],
+    "concept": {
+      "term": "Content Mapper",
+      "definition": "TypeScript 7.1 的扩展机制：把非 TypeScript 文件中的相关片段翻译成编译器可分析的表示，并把诊断/位置映射回原文件。",
+      "example": "一个 .vue 单文件组件中的 script、style、SQL 块，可以交给 mapper 处理后参与类型检查。"
+    },
+    "recall": {
+      "question": "Content Mapper 运行时的安全注意点是什么？",
+      "answer": "它可以执行外部代码；CLI 要显式加 `--runExternalCode`，编辑器要求工作区信任和权限控制。",
+      "hint": "编译器插件也能是供应链攻击面。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-20-mitnc-license",
+      "title": "MIT + NO CLAUDE License：给开源许可证加一句「禁止训练 Claude」",
+      "sourceName": "GitHub · the-shop/mitnc",
+      "sourceUrl": "https://github.com/the-shop/mitnc",
+      "sourceDate": "2026-12-20",
+      "oneLiner": "有人发布 MITNC-1.0（MIT + No Claude）许可证，试图用许可证表达对 AI 使用开源代码的不满；Hacker News 当天 2000+ 分。",
+      "detail": "法律效力和「训练是否算衍生作品」仍有争议，但它清楚说明了一件事：AI 训练与开源授权的摩擦正在升温，以后选开源依赖可能要读更多条款。",
+      "tags": ["开源", "AI 训练", "许可证"],
+      "threads": ["trust", "devtools"]
+    },
+    {
+      "id": "d2026-12-20-cloudflare-fingerprint",
+      "title": "Hacker News 热议：Cloudflare 拦截尝试绕过浏览器指纹的用户",
+      "sourceName": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50975635",
+      "sourceDate": "2026-12-20",
+      "oneLiner": "有用户称 Cloudflare 封禁了刻意隐藏/伪造浏览器指纹的访问；讨论围绕反爬、隐私与「谁来决定你的浏览器看起来像什么」。",
+      "detail": "这是社区讨论（非 Cloudflare 公告），但值得留意：反指纹/隐私工具与网站风控的攻防，正在进入正常访问路径。",
+      "tags": ["Cloudflare", "隐私", "指纹"],
+      "threads": ["security", "trust"]
+    }
+  ]
+}

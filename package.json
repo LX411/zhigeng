@@ -1,0 +1,20 @@
+{
+  "name": "zhigeng-daily",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "知更：每天一页，值得知道的 AI 与软件前沿。轻量、可安装、可离线阅读的 PWA。",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build:index": "node scripts/build-index.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "fetch": "node scripts/fetch-candidates.mjs",
+    "curate": "node scripts/curate.mjs",
+    "daily": "node scripts/daily.mjs",
+    "test": "node scripts/test.mjs",
+    "icons": "python scripts/make_icons.py"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

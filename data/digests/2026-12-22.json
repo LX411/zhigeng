@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-22",
+  "masthead": "模型又更聪明了一点",
+  "deck": "Claude Opus 5.6 / Sonnet 5.6 发布：价格没涨，接口细节变了。",
+  "lead": {
+    "id": "d2026-12-22-claude-opus-56-sonnet-56",
+    "kicker": "模型发布 · Anthropic",
+    "title": "Claude Opus 5.6 / Sonnet 5.6：长时间干活更强，但先看三处兼容性变化",
+    "sourceName": "Claude Changelog",
+    "sourceUrl": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+    "sourceDate": "2026-12-21",
+    "hook": "Opus 能连续几小时啃大代码库，Sonnet 负责高频日常工作；升级前，先看接口的变化。",
+    "readMinutes": 4,
+    "bullets": [
+      "Opus 5.6 被定位为能长时间、少监督地处理复杂任务（审计大型代码库、追查故障根因），也更能理解图表、示意图和 3D 设计；Sonnet 5.6 面向高频日常编码与专业工作，thinking 始终开启。",
+      "Claude 应用和 Claude Code：付费计划可用两款；Free 可用 Sonnet 5.6。Enterprise 默认关闭，owner 可开启，2027-01-05 前可 opt out。",
+      "Claude Platform 的模型 ID 是 claude-opus-5-6 与 claude-sonnet-5-6，价格与 5.5 相同；但 structured outputs 不再保证 schema 匹配，thinking summaries 也不再流式输出。",
+      "Opus 5.6 对符合条件的企业客户可提供 ZDR；普通消费者计划的数据政策不变。第二天又单独补了数据保留说明（见 12/23）。"
+    ],
+    "background": "5.6 不是新架构大版本，而是把长时程 agent 能力再推一步：上下文管理、工具调用、专业图表理解。真正的升级成本常藏在接口兼容性：依赖 JSON schema 或 thinking stream 的应用要先适配。",
+    "whyMatters": "如果你的 Agent 依赖 structured output 或 thinking stream，先写兼容层再升级模型；如果追求长流程任务，Opus 5.6 值得拿你自己的真实任务做小评测——别只看发布页的演示。",
+    "evidence": "官方变更说明：structured outputs no longer guarantee a schema match；thinking summaries no longer stream。",
+    "tags": ["Anthropic", "Claude", "API"],
+    "threads": ["models", "devtools"],
+    "connections": [
+      { "id": "d2026-12-18-mistral-5-architecture", "note": "Mistral 5 讲的是架构如何把成本压下来；Claude 5.6 讲的是长任务可靠性与产品级取舍。" },
+      { "id": "d2026-12-19-gemini-helium", "note": "Helium 抢的是高吞吐「够聪明」；Sonnet 5.6 也把 High-volume 日常任务作为主战场。" }
+    ],
+    "concept": {
+      "term": "结构化输出（Structured Outputs）",
+      "definition": "让模型按指定 JSON Schema 输出，方便程序直接解析。Claude 5.6 的变更说明称：在新模型上不再保证实际输出严格匹配 schema。",
+      "example": "原来可以直接 JSON.parse 的结果，升级前应加校验与容错；否则上游模型的一个多字段就可能让流程崩。"
+    },
+    "recall": {
+      "question": "升级到 Claude Opus / Sonnet 5.6 前，哪两个 API 行为变了？",
+      "answer": "structured outputs 不再保证匹配 schema；thinking summaries 不再流式输出。",
+      "hint": "一个是输出格式保证，一个是思考摘要的发送方式。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-22-mistral-discovery",
+      "title": "Mistral 成立 Discovery 研究团队：用开放模型做科学发现",
+      "sourceName": "Mistral",
+      "sourceUrl": "https://mistral.ai/news/mistral-discovery/",
+      "sourceDate": "2026-12-22",
+      "oneLiner": "Mistral 组建了约十余名科学家的 Discovery 团队，与 CNRS、INRIA、CERN 等合作，目标是把公开、主权、前沿的模型用于物理等基础科学，并向科学界开放方法和工具。",
+      "detail": "Mistral 把「开放/主权」叙事落到科研：不仅发模型，还要与科学家一起定义下一代模型。对研究者，这是比单个 benchmark 更有用的长期信号。",
+      "tags": ["Mistral", "科学", "开放模型"],
+      "threads": ["industry", "models"]
+    },
+    {
+      "id": "d2026-12-22-kimi-k32-flash",
+      "title": "Kimi K3.2 Flash：1M 上下文、图像/视频输入，主打便宜的高频执行器",
+      "sourceName": "Kimi Blog",
+      "sourceUrl": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "sourceDate": "2026-12-22",
+      "oneLiner": "Kimi K3.2 Flash 今天上线 Kimi 产品，1M 上下文 + 原生图像/视频输入；API 定价 $0.30/输入、$1.20/输出 每百万 tokens，缓存输入 $0.006，API 与开放权重将在数周内跟进。",
+      "detail": "官方坦白三个限制：爱过度解释、Max 思考会过度思考、偶尔越界探索文件。它把「Agent 的便宜执行器」做得更便宜，但配套的 prompt 长度、边界和沙箱更重要了。",
+      "tags": ["Kimi", "Flash", "定价"],
+      "threads": ["models"]
+    }
+  ]
+}

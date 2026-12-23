@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-23",
+  "masthead": "信任的账单",
+  "deck": "模型越强，数据留多久越成了卖点。",
+  "lead": {
+    "id": "d2026-12-23-opus-56-data-retention",
+    "kicker": "AI 治理 · Anthropic",
+    "title": "Claude Opus 5.6 数据新规：自服务默认保留 30 天",
+    "sourceName": "Claude Changelog",
+    "sourceUrl": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+    "sourceDate": "2026-12-22",
+    "hook": "昨天才发布 Opus 5.6，今天补充的小字写着：用自服务 Claude Platform 时，数据会先被保留 30 天。",
+    "readMinutes": 3,
+    "bullets": [
+      "改动不影响 Claude Free、Pro、Max、Ultra 等消费者计划；变化针对使用 Claude Platform 自服务 API 的客户。",
+      "在自服务平台上，Opus 5.6 的数据由 Anthropic 或云服务商保留 30 天后删除（有限情况例外）。企业客户可通过有 account team 或通过 Verification Portal 申请 ZDR。",
+      "企业还可选 EFS（Enterprise Frontier Safeguards）：客户自己加密存储数据，Anthropic 的自动化系统监控滥用，双方人员不能查看输入输出。官方建议采用，但不是 Opus 5.6 的强制要求。",
+      "Anthropic 给的理由是安全：保留数据便于发现跨多个 session、单次请求看起来无害的复杂攻击。"
+    ],
+    "background": "前一天 Opus 5.6 发布时只提到「符合条件的企业可用 ZDR」；第二天补充的细则，把自服务 API 默认数据保留说清楚了。同一天，OpenRouter 上线 Verified ZDR，Cloudflare 也被发现删掉了「不训练 LLM」的公开承诺。数据保留/训练用途，成了模型 API 的新竞争维度。",
+    "whyMatters": "选模型不能只看智能和价格：数据是否保存、保存多久、谁能看、能不能签企业条款，是老问题在强模型时代的重演。处理代码或商业数据的团队尤其要分清「企业端点」和「自服务 API」。",
+    "evidence": "官方原文：For self-serve Claude Platform customers, Opus 5.6 is available with data retention. Data is stored for 30 days by Anthropic or your cloud provider.",
+    "tags": ["Anthropic", "ZDR", "数据保留"],
+    "threads": ["trust"],
+    "connections": [
+      { "id": "d2026-12-22-claude-opus-56-sonnet-56", "note": "昨天的发布页只说符合条件的企业可用 ZDR；今天这份说明把自服务客户默认 30 天保留的细节摆上台面。" }
+    ],
+    "concept": {
+      "term": "ZDR（Zero Data Retention，零数据保留）",
+      "definition": "服务商承诺不把请求/响应持久保存；通常只覆盖特定企业端点、审核通过的供应商或特定地区，不等于所有计划都一样。",
+      "example": "Anthropic 给符合条件企业的 ZDR 与自服务平台默认 30 天保留，是两种不同合同状态；OpenRouter 的 Verified ZDR 则是给模型供应商加审计门槛。"
+    },
+    "recall": {
+      "question": "自服务 Claude Platform 上使用 Opus 5.6，数据默认保留多久？",
+      "answer": "30 天后删除（有限情况例外）；企业可申请 ZDR 或自管 EFS。",
+      "hint": "不是 0 天，也不是永久。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-23-openrouter-verified-zdr",
+      "title": "OpenRouter 上线 Verified ZDR：首日覆盖 127 个模型",
+      "sourceName": "OpenRouter Blog",
+      "sourceUrl": "https://openrouter.ai/blog/announcements/verified-zdr/",
+      "sourceDate": "2026-12-23",
+      "oneLiner": "把「零数据保留」从条款变成可验证层级：开启后请求只路由给通过独立审计/严格安全审查的供应商；首日覆盖 127 个模型，所有 plan 都能用。",
+      "detail": "同一个开源模型，经不同 provider 托管时日志政策可能完全不同。ZDR 正从合规脚注变成采购条件——也让「哪个推理商托管」成为选型的一部分。",
+      "tags": ["OpenRouter", "ZDR", "合规"],
+      "threads": ["trust"]
+    },
+    {
+      "id": "d2026-12-23-cloudflare-ai-page",
+      "title": "Cloudflare 的 Responsible AI 页面删掉了「不训练你的数据」这句话",
+      "sourceName": "Hacker News 讨论",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51016411",
+      "sourceDate": "2026-12-23",
+      "oneLiner": "有用户对比 12/8 和 12/15 的存档，发现 Cloudflare 的 Responsible AI 页面删去了「我们不用客户数据训练 LLM」的承诺。删掉一句承诺不等于已经在训练，但公开约束少了一句。",
+      "detail": "Cloudflare 是 AI Gateway、Workers AI 等基础设施的提供方；它的一行措辞变化会被开发者放大检查。对使用托管 AI 服务的团队，这也提醒你：隐私承诺要看当前条款与存档。",
+      "tags": ["Cloudflare", "AI 训练", "数据隐私"],
+      "threads": ["trust"]
+    },
+    {
+      "id": "d2026-12-23-gemini-post-training",
+      "title": "Google 谈 Gemini 如何回到前沿：重建 post-training 流程",
+      "sourceName": "Google Blog",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "sourceDate": "2026-12-22",
+      "oneLiner": "Google DeepMind 的 Melvin Johnson 在 Q&A 里把 Gemini 回到前沿归功于重建后训练：新的 coding/agentic 数据、新配方、新评测一起改了。",
+      "detail": "预训练 scaling 之外，后训练的数据与评测正在决定差距；对 team 来说，这也是比架构清单更值得跟踪的竞争力来源。",
+      "tags": ["Google", "Gemini", "后训练"],
+      "threads": ["models"]
+    }
+  ]
+}

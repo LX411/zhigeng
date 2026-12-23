@@ -1,0 +1,206 @@
+# 知更 · 每天一页 AI 与软件前沿
+
+> 少一点信息流，多一点真正记住的知识。
+
+知更是一份给软件开发者与 AI 学习者的**每日轻量知识卡**。每天不是推 20 条新闻，而是选出今天最值得知道的一件事，做成一张 30 秒能读完、3 分钟能读透的卡。
+
+它不追热点本身，而是关心三件事：
+
+1. **值得**：有原文、有事实、有判断；营销稿、传闻、榜单文不推。
+2. **连得上**：每条主线挂到主题线上，自动告诉你“前情”和“上次聊过什么”。
+3. **记得住**：读完标记「懂了 / 有点模糊 / 先收藏」，旧卡会按 1 / 3 / 7 / 14 / 30 / 60 天回来找你。没读的不会消失，进「补课」。
+
+当前内置 **2026-12-16 → 2026-12-23** 的真实内容：8 天、25 条内容、5 条主题线、10 张前情地图，全部带公开来源链接。
+
+![今日一页](docs/screenshots/today.png)
+
+| 脉络 | 回忆 |
+|---|---|
+| ![脉络](docs/screenshots/threads.png) | ![回忆](docs/screenshots/recall.png) |
+
+手机端（完整页面也可以安装成桌面 PWA）：
+
+<img src="docs/screenshots/today-mobile.png" width="330" alt="手机端今日一页">
+
+更多实际页面截图：[展开 3 分钟版](docs/screenshots/today-expanded.png) · [前情地图](docs/screenshots/primer.png) · [补课队列](docs/screenshots/later.png)
+
+## 怎么用（40 秒）
+
+1. 看「今天」的主线卡。只读标题和一句 hook 也行。
+2. 想多看一点，点 **展开读 3 分钟**：有三句话摘要、前情 30 秒、为什么值得知道、原文链接，以及和过去某张卡的关系。
+3. 读完后点 **懂了 / 有点模糊 / 先收藏**：
+   - 三种状态都会生成一张复习卡；
+   - 「懂了」第一次在 3 天后回来，「有点模糊 / 先收藏」明天回来；
+   - 连续两天标记就会点亮顶部的连续天数。
+4. 「脉络」：按主题线从新到旧翻，每条线把相隔几天的内容接起来。
+5. 「回忆」：每天最多一张到期旧卡；答完想起来了就推远，忘了就明天再来。
+6. 「补课」：收藏的卡和还没读的往期都留在这里。
+7. 第一次来可以点右上「前情地图」：10 个基础词（Transformer、MoE、线性注意力、量化、ZDR 等），每张 30 秒。
+
+所有阅读状态只存在你当前浏览器的 `localStorage`（键 `zhigeng.v1`），不上传任何地方。清理站点数据会重置学习进度。
+
+## 本地运行
+
+需要 Node 22+；没有第三方依赖，不需要 `npm install`。
+
+```powershell
+node scripts/serve.mjs
+# http://127.0.0.1:4173/
+```
+
+也可以 `npm start`。必须通过 HTTP 打开（不要直接双击 `index.html`，ES modules 和 Service Worker 需要 http）。
+
+- 用 Chrome / Edge 打开后地址栏会出现「安装」按钮，可把它装成独立窗口的 PWA；断网也能打开已缓存的页面和期刊数据（首次加载成功后，页面会让 Service Worker 预热全部已载入的日期）。
+- 主题：暖纸日读 / 深色夜读；右上角 ◐ 切换。
+- 「听 30 秒」用浏览器系统的 `speechSynthesis`，不调用任何外部服务（是否可用取决于系统语音）。
+- 窄屏会自动换成底部导航；320–1440px 宽度布局已适配。
+
+## 数据与内容来源
+
+`data/digests/YYYY-MM-DD.json` 是每天的一期；`data/threads.json` 定义 5 条主题线：
+
+| id | 主题线 | 说明 |
+|---|---|---|
+| `models` | 模型发布与架构 | 模型发布、架构、推理成本 |
+| `trust` | 信任与数据 | 数据保留、隐私、AI 安全与监管 |
+| `devtools` | 开发工具与语言 | 编译器、编辑器、桌面外壳、语言 |
+| `security` | 软件安全 | 内核、认证、供应链漏洞 |
+| `industry` | 产业与政策 | 访问权、开源政策、商业模式 |
+
+**当前内置的 8 天内容**（全部有外链来源）：
+
+| 日期 | 主线 |
+|---|---|
+| 12-16 | Google Gemini Decision 2：把「决策」单独做成模型 |
+| 12-17 | Linux DirtyWrap（CVE-2026-145930）：4.20 以来内核本地提权 |
+| 12-18 | Mistral 5 架构拆解：422B 只激活 24B，混合注意力 |
+| 12-19 | Gemini Helium：面向高吞吐、低延迟、并行子代理的效率模型 |
+| 12-20 | TypeScript 7.1 Content Mapper：tsc 开始检查 SQL / Vue / CSS |
+| 12-21 | OpenAI Voyager：最强模型先给少数公司和研究者 |
+| 12-22 | Claude Opus 5.6 / Sonnet 5.6：长任务与 API 兼容性变化 |
+| 12-23 | Claude Opus 5.6 数据新规：自服务默认保留 30 天，ZDR 要申请 |
+
+每期还带 1–3 条小信号（如 Keycloak CVE、Mistral Discovery、Kimi K3.2 Flash、OpenRouter Verified ZDR、Cloudflare Responsible AI 页面措辞变化、Google Gemini 后训练复盘）。
+
+> 资料来自官方博客、论文/模型页、安全通告与 Hacker News 讨论等公开来源（每条都给出 `sourceUrl`、`sourceName`、`sourceDate`）。摘要是编辑性整理，具体事实与数字以原文为准；社区讨论类的小信号在正文中标明「社区讨论」。内置内容写于 2026-12-23，**不是实时行情**；自动更新见下。
+
+## 每日自动抓取 / 筛选 / 摘要管线
+
+设计目标是：每天清晨产出一期新的 `data/digests/YYYY-MM-DD.json`，其余时间不乱跑。
+
+```
+config/sources.json       RSS 源 + HN + HF Daily Papers + 主题关键词
+        │
+        ▼
+scripts/fetch-candidates.mjs   拉 RSS / HN Algolia / HF Papers → 归一化 → 去重 → 打分
+        │  data/candidates/YYYY-MM-DD.json（工作文件，不入库）
+        ▼
+scripts/curate.mjs            DeepSeek（OpenAI 兼容）从候选里选 1 主线 + 1–3 信号，
+        │                     写中文摘要/前情/概念/回想；来源字段由程序填回，模型不决定 URL
+        ▼
+scripts/daily.mjs             fetch → curate → build-index → validate-data（不通过就回滚）
+```
+
+**为什么不直接让模型“自由发挥”**：`curate.mjs` 只把候选的标题/摘要/链接/分数给模型；输出必须选 `candidateIndex`，`sourceName / sourceUrl / sourceDate` 由程序从候选回填。生成后会跑结构校验：日期连续、必须有 1–3 条信号、3 条以上 bullet、thread id 合法、connection 只能指向更早的 id 等；不通过就删掉新文件并回滚索引。
+
+### 本地运行
+
+```powershell
+# 1) 抓取指定日期的候选（可先不花 API 费用看看选了啥）
+node scripts/fetch-candidates.mjs --date 2026-12-24
+
+# 2) 让模型筛选 + 写摘要，并通过校验
+$env:DEEPSEEK_API_KEY = '你的 DeepSeek API Key'
+node scripts/curate.mjs --date 2026-12-24
+
+# 3) 或一键：抓取 + 策展 + 更新索引 + 校验
+node scripts/daily.mjs --date 2026-12-24
+
+# 已有同一天内容时，确需覆盖：
+node scripts/curate.mjs --date 2026-12-24 --force
+```
+
+可选环境变量：
+
+- `DEEPSEEK_API_KEY`（或 `ZHIGENG_LLM_API_KEY`）——**必须**，脚本不写死不存放 Key
+- `ZHIGENG_LLM_BASE_URL`——默认 `https://api.deepseek.com/v1`（任何 OpenAI 兼容 `/chat/completions` 即可）
+- `ZHIGENG_LLM_MODEL`——默认 `deepseek-flash`
+
+> 没有 API Key 时，`fetch-candidates.mjs` 仍会写出候选文件，`daily.mjs` 退出码为 2 并提示稍后运行 `curate`。不会用规则去“硬写”摘要，也不会编造。
+
+### 每天自动跑
+
+`.github/workflows/daily.yml` 已写好：每天 **UTC 23:30（北京时间 07:30）** 跑 `node scripts/daily.mjs`，有新期就 commit `data/digests` 与 `data/index.json`；没有新内容则不提交。
+
+启用步骤：
+
+1. 把本目录推到 GitHub 仓库
+2. Repository **Settings → Secrets and variables → Actions → New repository secret**：`DEEPSEEK_API_KEY`
+3. 运行一次 workflow（Actions → Daily issue → Run workflow）确认产出正常后，它会按 cron 自动跑
+4. **Settings → Pages → Build and deployment → Source: GitHub Actions**。`.github/workflows/pages.yml` 会在 main 的每次 push 时部署整个静态 PWA。
+
+> **安全提示**：`DEEPSEEK_API_KEY` 只放在 GitHub Actions Secret（或本地环境变量）里；不要提交到仓库。之前「小电」桌面宠物里保存的 DPAPI Key 不会自动被本项目读取，需要单独填这里的 Secret。
+
+## 为什么不是又一个 RSS 阅读器？
+
+- **有限**：一天 1 条主线 + 1–3 条小信号，没有无限滚动
+- **有前情**：不知道之前发生什么，也能靠「前情 30 秒」入场；旧内容通过 `connections` 和主题线接上
+- **有记忆**：不是看完就结束，复习卡按间隔回来；忘了会缩短间隔
+- **不内疚**：没读的进「补课」，不显示红色未读炸弹
+- **有样子**：纸页杂志感的主线大字、早晨橙 / 夜读深绿两套主题、飞鸟徽标和带点玩心的动效
+
+## 已知边界 / 下一步
+
+- **当前只内置 8 天（演示期）**；自动管线需要 `DEEPSEEK_API_KEY` 和 GitHub Actions Secret 才会真正开始每日更新
+- 没有账号系统 / 跨设备同步：阅读状态在各浏览器本地；换设备需要重新标记
+- 自动管线靠 RSS / HN / HF 的公开接口，某些源可能变更或限流；失败是非致命的，但可能让当天候选偏少
+- 线程之间的关系：内置内容有手工写的具体 `connections`；自动生成时模型只能在给定的历史 id 里选择关系，可能较保守，不会硬连
+- 内容筛选是 AI 编辑 + 固定规则，不是事实核查机构；每条都保留原文链接，重要决策请回原文
+- 未实现：PWA 后台 Web Push、多语言、语音朗读之外的音频、全文搜索、周报生成
+
+## 目录结构
+
+```text
+zhigeng/
+├─ index.html / app.js / core.js / styles.css   # 无框架 PWA 前端（ES modules + CSS）
+├─ manifest.webmanifest / sw.js                 # 可安装 + 离线壳
+├─ assets/icon-192.png / icon-512.png           # 飞鸟圆标
+├─ data/
+│  ├─ index.json / threads.json / primer.json
+│  ├─ digests/2026-12-16.json … 12-23.json      # 内置 8 期内容
+│  └─ candidates/                               # 抓取工作文件（.gitignore）
+├─ config/sources.json                          # 源、主题词、可信域
+├─ scripts/
+│  ├─ serve.mjs                                 # 零依赖本地 HTTP 服务
+│  ├─ build-index.mjs / validate-data.mjs
+│  ├─ fetch-candidates.mjs / curate.mjs / daily.mjs
+│  ├─ lib/feeds.mjs                             # RSS/Atom、HN、HF 解析（零依赖）
+│  ├─ test.mjs                                  # 9 个离线测试
+│  └─ make_icons.py
+├─ docs/screenshots/
+└─ .github/workflows/daily.yml / pages.yml
+```
+
+## 测试与已验证
+
+```powershell
+node scripts/test.mjs        # 9 tests：日期、状态机、间隔复习、RSS/Atom 解析、策展输出校验
+node scripts/validate-data.mjs
+```
+
+实测（2026-12-23，本机）：
+
+- 9 / 9 离线测试通过
+- 数据校验：8 天、25 条内容、5 条主题线、10 张前情地图全部通过
+- 真实 headless Edge 交互检查通过：展开主线、标记「懂了」→ 生成 3 天后复习、到期卡片 → 看答案 → 「想起来了」→ 推到 7 天后、打开主线弹层、收藏信号、补课列表、前情地图翻开 1/10、主题切换
+- 390px 手机视口与 1440px 桌面视口均无横向溢出；日期条和艺术区里的「超出」元素被限制在自身容器/横向滚动条内
+- Service Worker 离线检查通过：首次加载后缓存壳和全部 8 期数据；在浏览器 `Network offline` 下整页重载，仍显示当天主线、3 条信号和 8 个日期，并能切到「脉络」时间线
+- `today.png` / `threads.png` / `recall.png` / `later.png` / `today-mobile.png` 均由实际页面渲染生成
+
+> 本次交付按照「先不要占网络」的要求，只在本机 `127.0.0.1` 上做构建与验证，**没有实际发起 RSS/HN/HF 抓取或 DeepSeek 请求**。自动抓取解析、离线策展输出结构、失败回滚与 GitHub Actions 配置都已备好；第一次真实运行需要填入 `DEEPSEEK_API_KEY` 并在联网环境下触发。
+
+## 创作说明
+
+知更最初的出发点是：**不要因为一天没看就丢掉，也不要为了“学习”再造一个让人焦虑的 feed。** 它把每天的输入压到一张卡，把连接写进主题线，把记住交给间隔重复，把没看的部分留在补课里。
+
+如果把每天一页当作报纸，知更想做的不是头版头条，而是那张你愿意贴在冰箱上的便利贴。

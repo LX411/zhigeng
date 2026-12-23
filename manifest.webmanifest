@@ -1,0 +1,26 @@
+{
+  "name": "知更 · 每日 AI 与软件前沿",
+  "short_name": "知更",
+  "description": "每天一页，值得知道的 AI 与软件前沿。今日一页、主题线、回想与补课，少一点信息流，多一点真正记住的知识。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4eddf",
+  "theme_color": "#e8623a",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
