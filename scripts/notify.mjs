@@ -2,13 +2,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Sends one optional push notification through ntfy.sh after a daily issue
+// Sends one optional push notification through ntfy after a daily issue
 // has been deployed. The random topic name is a bearer-style secret and is
 // supplied by GitHub Actions Secret NTFY_TOPIC (never committed).
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const topic = (process.env.NTFY_TOPIC || '').trim();
-const server = (process.env.NTFY_SERVER || 'https://ntfy.sh').replace(/\/+$/, '');
+// ntfy.sh rate-limits the shared GitHub Actions egress IPs. mzte.de is a
+// community ntfy server that accepts these daily posts.
+const server = (process.env.NTFY_SERVER || 'https://ntfy.mzte.de').replace(/\/+$/, '');
 
 if (!topic) {
   console.log('[notify] NTFY_TOPIC is not set; skipping push notification.');
