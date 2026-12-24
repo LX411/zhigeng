@@ -1,0 +1,12 @@
+{
+  // Deploy from this directory with: wrangler deploy
+  // GITHUB_DISPATCH_TOKEN is stored as an encrypted Worker secret, not here.
+  "name": "zhigeng-cron",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-24",
+  "observability": { "enabled": true },
+  "triggers": {
+    // UTC. 23:30 UTC = 07:30 Asia/Shanghai; 01:17 UTC = 09:17 backup.
+    "crons": ["30 23 * * *", "17 1 * * *"]
+  }
+}
