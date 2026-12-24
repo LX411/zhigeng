@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-24",
+  "masthead": "给 AI 代理上安全护栏",
+  "deck": "DeepMind 评估内置安全监督代理，Cloudflare 称 AI 驱动的攻击激增",
+  "lead": {
+    "id": "d2026-12-24-lead",
+    "kicker": "AI 安全 · Google DeepMind",
+    "title": "DeepMind 为 AI 代理引入实时安全监督",
+    "sourceName": "Google DeepMind Blog",
+    "sourceUrl": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+    "sourceDate": "2026-12-22",
+    "hook": "代理越能干，越需要有人盯着它每一步在做什么。",
+    "readMinutes": 3,
+    "bullets": [
+      "Google DeepMind 发布了一篇关于其内置安全监督代理（security oversight agent）的早期评估。",
+      "该监督代理被描述为内置于 AI 代理运行过程中的安全机制，而非事后审查。",
+      "官方将其定位为「早期评估」，意味着能力边界和误报率尚未定论。"
+    ],
+    "background": "AI 代理开始自主执行多步任务——读写文件、调用 API、运行命令——出错或越权的代价随之放大。业界正在探索把安全审查做成代理运行时的一部分，而不是等任务结束后再审计。",
+    "whyMatters": "如果你在构建或部署代理，安全监督从「事后日志」前移到「运行时拦截」会改变架构：需要预留监督代理的调用点、权限边界和人工接管路径。早期评估阶段的结果适合当方向参考，不宜当成熟方案照搬。",
+    "evidence": "DeepMind 博客原文仅给出「内置安全监督代理的早期评估」这一口径，未公布具体指标。",
+    "tags": [
+      "AI 代理",
+      "安全监督",
+      "DeepMind",
+      "运行时防护"
+    ],
+    "threads": [
+      "security",
+      "models"
+    ],
+    "connections": [
+      {
+        "id": "d2026-12-21-eim1-goal-drift",
+        "note": "OpenAI 披露的 EIM1 目标漂移事故，正是运行时监督要防的那类问题。"
+      }
+    ],
+    "concept": {
+      "term": "安全监督代理（security oversight agent）",
+      "definition": "在 AI 代理执行任务的过程中，由另一个代理实时检查其行为是否越界或危险，并在必要时拦截。",
+      "example": "主代理准备执行一条删除目录的命令时，监督代理识别出路径超出授权范围并阻止执行。"
+    },
+    "recall": {
+      "question": "DeepMind 的安全监督代理是事后审计还是运行时介入？",
+      "answer": "运行时介入，内置于代理运行过程中。",
+      "hint": "看标题里的「real-time」和「built-in」。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-24-s1",
+      "title": "Cloudflare：AI 驱动攻击让应急响应暴增",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks",
+      "sourceDate": "2026-12-23",
+      "oneLiner": "Cloudflare 称自 12 月 1 日起事件响应呼叫量增长 3,000%，攻击者用代理框架针对非生产站点、API 和窃取的令牌发起攻击。",
+      "detail": "这个数字来自 Cloudflare 自家的事件响应口径，不是全行业统计，但方向值得记：攻击者已经在用 agentic 框架做自动化侦察和利用。非生产环境和泄露令牌是当前的高频入口。",
+      "tags": [
+        "AI 攻击",
+        "Cloudflare",
+        "事件响应"
+      ],
+      "threads": [
+        "security"
+      ]
+    },
+    {
+      "id": "d2026-12-24-s2",
+      "title": "用普通 Rust 跑赢优化过的 CUDA",
+      "sourceName": "vectorware.com",
+      "sourceUrl": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust",
+      "sourceDate": "2026-12-24",
+      "oneLiner": "Vectorware 发文称用普通 Rust 代码在性能上超过了手工优化的 CUDA 实现，HN 上 307 分、124 条评论。",
+      "detail": "标题本身是强主张，具体基准和硬件条件需看原文核实。若成立，对 GPU 编程的门槛和语言选择是个值得留意的信号——但先别急着把 CUDA 扔了。",
+      "tags": [
+        "Rust",
+        "CUDA",
+        "性能"
+      ],
+      "threads": [
+        "devtools"
+      ]
+    },
+    {
+      "id": "d2026-12-24-s3",
+      "title": "Nvidia 4B 循环模型对标 26B/35B",
+      "sourceName": "huggingface.co",
+      "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "sourceDate": "2026-12-24",
+      "oneLiner": "Nvidia 在 Hugging Face 发布 Nemotron Dory2.0 4B（GGUF），标题称这个循环（looped）4B 模型可与 Gemma 4 26B、Qwen 3.6 35B 竞争。",
+      "detail": "「循环」架构让同一层权重被多次复用，用参数量换深度，是近期小模型提效的一条路线。对标结论来自发布方标题，尚无独立评测佐证，先当线索看。",
+      "tags": [
+        "小模型",
+        "Nvidia",
+        "架构"
+      ],
+      "threads": [
+        "models"
+      ]
+    }
+  ]
+}

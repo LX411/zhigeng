@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T10:35:03.417Z",
-  "latest": "2026-12-23",
+  "generatedAt": "2026-12-24T02:38:42.764Z",
+  "latest": "2026-12-24",
   "dates": [
     "2026-12-16",
     "2026-12-17",
@@ -9,7 +9,8 @@
     "2026-12-20",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
   ],
   "issues": [
     {
@@ -124,6 +125,21 @@
       "leadKicker": "AI 治理 · Anthropic",
       "threads": [
         "trust"
+      ],
+      "sourceDate": "2026-12-22"
+    },
+    {
+      "date": "2026-12-24",
+      "issue": 9,
+      "masthead": "给 AI 代理上安全护栏",
+      "deck": "DeepMind 评估内置安全监督代理，Cloudflare 称 AI 驱动的攻击激增",
+      "leadId": "d2026-12-24-lead",
+      "leadTitle": "DeepMind 为 AI 代理引入实时安全监督",
+      "leadHook": "代理越能干，越需要有人盯着它每一步在做什么。",
+      "leadKicker": "AI 安全 · Google DeepMind",
+      "threads": [
+        "security",
+        "models"
       ],
       "sourceDate": "2026-12-22"
     }
