@@ -10,7 +10,7 @@
 2. **连得上**：每条主线挂到主题线上，自动告诉你“前情”和“上次聊过什么”。
 3. **记得住**：读完标记「懂了 / 有点模糊 / 先收藏」，旧卡会按 1 / 3 / 7 / 14 / 30 / 60 天回来找你。没读的不会消失，进「补课」。
 
-当前内置 **2026-12-16 → 2026-12-23** 的真实内容：8 天、25 条内容、5 条主题线、10 张前情地图，全部带公开来源链接。
+当前线上 **2026-12-16 → 2026-12-24**：9 天、29 条内容、5 条主题线、10 张前情地图，全部带公开来源链接（12-16…12-23 为种子内容，12-24 为每日管线第一次真实生成）。
 
 **在线地址：<https://lx411.github.io/zhigeng/>** · 源码仓库：<https://github.com/LX411/zhigeng>（公开仓库，GitHub Pages）
 
@@ -71,7 +71,7 @@ node scripts/serve.mjs
 | `security` | 软件安全 | 内核、认证、供应链漏洞 |
 | `industry` | 产业与政策 | 访问权、开源政策、商业模式 |
 
-**当前内置的 8 天内容**（全部有外链来源）：
+**当前内置的 9 天内容**（全部有外链来源）：
 
 | 日期 | 主线 |
 |---|---|
@@ -83,10 +83,11 @@ node scripts/serve.mjs
 | 12-21 | OpenAI Voyager：最强模型先给少数公司和研究者 |
 | 12-22 | Claude Opus 5.6 / Sonnet 5.6：长任务与 API 兼容性变化 |
 | 12-23 | Claude Opus 5.6 数据新规：自服务默认保留 30 天，ZDR 要申请 |
+| 12-24 | DeepMind 为 AI 代理引入实时安全监督（自动生成） |
 
 每期还带 1–3 条小信号（如 Keycloak CVE、Mistral Discovery、Kimi K3.2 Flash、OpenRouter Verified ZDR、Cloudflare Responsible AI 页面措辞变化、Google Gemini 后训练复盘）。
 
-> 资料来自官方博客、论文/模型页、安全通告与 Hacker News 讨论等公开来源（每条都给出 `sourceUrl`、`sourceName`、`sourceDate`）。摘要是编辑性整理，具体事实与数字以原文为准；社区讨论类的小信号在正文中标明「社区讨论」。内置内容写于 2026-12-23，**不是实时行情**；自动更新见下。
+> 资料来自官方博客、论文/模型页、安全通告与 Hacker News 讨论等公开来源（每条都给出 `sourceUrl`、`sourceName`、`sourceDate`）。摘要是编辑性整理，具体事实与数字以原文为准；社区讨论类的小信号在正文中标明「社区讨论」。种子内容写于 2026-12-23，**不是实时行情**；12-24 起由每日管线生成，自动更新见下。
 
 ## 每日自动抓取 / 筛选 / 摘要管线
 
@@ -141,7 +142,14 @@ node scripts/curate.mjs --date 2026-12-24 --force
 - Actions Secret `DEEPSEEK_API_KEY` 已填入（来自之前授权的 Key，值不会回显，也不在仓库里）
 - Actions Secret `NTFY_TOPIC` 已填入（随机主题，用来给手机发免费通知；值不在仓库里）
 - Pages Source：GitHub Actions，HTTPS
-- `.github/workflows/daily.yml` 每天 **UTC 23:30（北京时间 07:30）** 跑 `node scripts/daily.mjs`
+- `.github/workflows/daily.yml` 主任务每天 **UTC 23:30（北京时间 07:30）**；另有 **UTC 01:17（北京时间 09:17）备用 cron**。如果当天内容已存在，就跳过生成和通知（不会重复调用 DeepSeek、不会重复推送），但仍会确认部署
+
+**2026-12-24 的第一次运行**：07:30 的主 cron 当天没有触发执行（GitHub Actions 列表里没有该次运行记录），10:38 手动触发 `Daily issue` 后成功抓取 31 条候选、调用 DeepSeek 生成 12-24 一期并提交；但当时的 Pages 部署又遇到“刚上传的 artifact 还查不到”的竞态失败。随后：
+
+1. 给每日 workflow 增加 09:17 备用 cron 和“当天已有 digest 就跳过生成”的幂等 guard；
+2. 在 Pages 上传与 `deploy-pages` 之间加 20 秒等待，失败后等待 25 秒再重试一次；
+3. 重跑 Pages 部署（#9），12-24 已上线；
+4. 用 `deploy_only=true` 手动触发每日 workflow（run #2）验证新的部署步骤与通知步骤全部成功；再默认触发一次（run #3）验证已有当天内容时正确跳过生成和通知。
 
 每日任务流程：抓取 → DeepSeek 策展 → 校验 → commit `data/digests` 与 `data/index.json` → 上传并部署 Pages。**每日 workflow 自己部署 Pages**，因为用 `GITHUB_TOKEN` 做的 push 不会触发另一个 push workflow。
 
@@ -158,7 +166,7 @@ node scripts/curate.mjs --date 2026-12-24 --force
 - **通道**：开源、免费、不用注册账号的 ntfy。部署成功后 `scripts/notify.mjs` 发送一条通知（标题「知更 · 今日新一期」，正文是当天主题 + 主线标题，`Click` 指向站点）。通知失败不会阻塞站点更新。
 - **服务器**：当前默认用社区服务器 `https://ntfy.mzte.de`。没有用官方 `ntfy.sh`：GitHub Actions 的共享出口 IP 被 `ntfy.sh` 限流（实测 HTTP 429），而 `ntfy.mzte.de` 在 GitHub Actions 与手机上都能收发。
 - **手机端**：realme GT7 Pro 已安装 F-Droid 版 **ntfy 1.25.2**（包名 `io.heckel.ntfy`），订阅 GitHub secret `NTFY_TOPIC` 对应的随机主题（28 位，不在仓库明文里）；已允许通知、加入电池优化白名单，并启用了 WebSocket 选项。
-- **触发频率**：每天一次，在 07:30 的每日部署成功之后；失败或静默日不会发假消息。
+- **触发频率**：每天一次，在 07:30 主任务（或 09:17 备用任务）的每日部署成功之后；只对当天新生成的内容发送，失败或已有当天内容时不会重复发假消息。
 - **验证**：本地与 GitHub Actions 的 `Push notification smoke` 都发送成功；ntfy 在**前台、后台**时 realme 通知栏都实际收到了标题和正文（本地测试 3 条）。
 - **安全**：`NTFY_TOPIC` 等同于收件箱密码——任何知道它的人都能发通知；泄露后应换一个新的随机主题，更新这个 Secret 并在手机 ntfy 里重新订阅。通知只包含公开的标题和链接，不含 Key。
 - **限制**：这是 ntfy App 的通知，不是 PWA Web Push 或系统原生推送；如果 realme 把 ntfy 进程彻底杀掉、电池策略限制、社区服务器故障或被限流，通知可能收不到；此时站点仍会照常更新。可改 `NTFY_SERVER` 换其他 ntfy 服务器。
@@ -174,7 +182,7 @@ node scripts/curate.mjs --date 2026-12-24 --force
 
 ## 已知边界 / 下一步
 
-- 在线站点已有 **8 天**内容；每日自动更新已启用，首次定时运行是北京时间 **2026-12-24 07:30** 左右（在那之前当天的最新一期仍是 12-23）
+- 在线站点已有 **9 天**内容（截至 12-24）；每日自动更新已启用，但 **GitHub Actions 的 cron 不保证准点甚至可能漏跑**——12-24 07:30 首次主 cron 就没有触发，已手动补出 12-24 一期。现在有 09:17 备用 cron，若某天仍未更新，可在仓库 **Actions → Daily issue → Run workflow** 手动补跑；如果内容已生成但网页还是旧的，勾选 `deploy_only=true` 即可只重新部署并发通知
 - 没有账号系统 / 跨设备同步：阅读状态在各浏览器本地；换设备需要重新标记
 - 自动管线靠 RSS / HN / HF 的公开接口，某些源可能变更或限流；失败是非致命的，但可能让当天候选偏少
 - 手机推送依赖免费社区服务器 `ntfy.mzte.de` 和第三方开源 ntfy App；社区服务可能变化、限流或暂时不可用（站点更新不受影响）
@@ -191,7 +199,7 @@ zhigeng/
 ├─ assets/icon-192.png / icon-512.png           # 飞鸟圆标
 ├─ data/
 │  ├─ index.json / threads.json / primer.json
-│  ├─ digests/2026-12-16.json … 12-23.json      # 内置 8 期内容
+│  ├─ digests/2026-12-16.json … 12-24.json      # 9 期内容（8 期种子 + 12-24 自动）
 │  └─ candidates/                               # 抓取工作文件（.gitignore）
 ├─ config/sources.json                          # 源、主题词、可信域
 ├─ scripts/
@@ -214,20 +222,21 @@ node scripts/test.mjs        # 9 tests：日期、状态机、间隔复习、RSS
 node scripts/validate-data.mjs
 ```
 
-实测（2026-12-23，本机）：
+实测（2026-12-23 至 12-24）：
 
 - 9 / 9 离线测试通过
-- 数据校验：8 天、25 条内容、5 条主题线、10 张前情地图全部通过
+- 数据校验：9 天、29 条内容、5 条主题线、10 张前情地图全部通过
 - 真实 headless Edge 交互检查通过：展开主线、标记「懂了」→ 生成 3 天后复习、到期卡片 → 看答案 → 「想起来了」→ 推到 7 天后、打开主线弹层、收藏信号、补课列表、前情地图翻开 1/10、主题切换
 - 390px 手机视口与 1440px 桌面视口均无横向溢出；日期条和艺术区里的「超出」元素被限制在自身容器/横向滚动条内
-- Service Worker 离线检查通过：首次加载后缓存壳和全部 8 期数据；在浏览器 `Network offline` 下整页重载，仍显示当天主线、3 条信号和 8 个日期，并能切到「脉络」时间线
+- Service Worker 离线检查通过（当时 8 期）：在浏览器 `Network offline` 下整页重载，仍显示当天主线、3 条信号和 8 个日期，并能切到「脉络」时间线
 - `today.png` / `threads.png` / `recall.png` / `later.png` / `today-mobile.png` 均由实际页面渲染生成
 - **真实管线冒烟通过（2026-12-23）**：`scripts/smoke.mjs` 在临时副本中实际抓取到 89 条候选（RSS 26 / HF Papers 40 / HN 24；1 个 RSS 源失败，非致命），调用 DeepSeek `deepseek-flash` 共 5346 tokens，生成内容并通过全部校验；临时副本已丢弃，未改动线上数据
 - **GitHub Actions 真实冒烟通过**：`Pipeline smoke (no publish)` 手动运行 #1 成功（fetch → curate → validate），证明仓库里的 Secret、Node 24 运行环境和策展代码可用
 - **通知通道实测**：`ntfy.sh` 在 GitHub Actions 上被 429 限流后，改用 `ntfy.mzte.de`；`Push notification smoke` #2 成功，GitHub Actions 发送的通知在手机后台被 realme 通知栏正常接收（也通过了本地发送测试）
-- **GitHub Pages 在线验证**：<https://lx411.github.io/zhigeng/>、`data/index.json`、当天 `data/digests/2026-12-23.json` 和 `app.js` 均返回 HTTP 200；线上索引 latest=2026-12-23、8 天、当天主线标题为「Claude Opus 5.6 数据新规：自服务默认保留 30 天」
+- **GitHub Pages 在线验证（2026-12-24）**：<https://lx411.github.io/zhigeng/>、`data/index.json` 与 `data/digests/2026-12-24.json` 均返回 HTTP 200；线上索引 latest=**2026-12-24**、9 天，自动生成的主线为「DeepMind 为 AI 代理引入实时安全监督」，3 条小信号
+- **每日 workflow 实跑（2026-12-24）**：手动触发 #1 抓取到 31 条候选（RSS 16 / HF Papers 3 / HN 12），DeepSeek 生成并提交 12-24 一期；Pages 首次部署失败后由新加的等待/重试修复并上线；deploy-only #2 成功部署并发送通知；默认 #3 正确跳过已有内容的重复生成与重复推送
 
-> 第一次**定时**运行需要等北京时间 2026-12-24 07:30；本轮已验证的是手动触发的 GitHub Actions live smoke，以及真实 fetch/LLM 在本机的完整成功路径。若 runner 上的外部源临时不可用，当日会失败而不提交半成品。
+> GitHub Actions 的 cron 是尽力触发，不保证准点也不保证一定执行；12-24 的 07:30 就没有触发。现在已有 09:17 备用 cron，仍建议若某天上午没有更新，就在 Actions 页面手动 `Run workflow` 补跑（幂等，不会重复生成）。若 runner 上的外部源临时不可用，当日会失败而不提交半成品。
 
 ## 创作说明
 
