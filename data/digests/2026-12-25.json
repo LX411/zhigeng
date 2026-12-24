@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-25",
+  "masthead": "多模态推理的拆分术",
+  "deck": "Cloudflare 把 tokenizer 和视觉编码器也拆出去，给多模态推理加了一条新流水线。",
+  "lead": {
+    "id": "d2026-12-25-lead",
+    "kicker": "AI 基础设施 · Cloudflare",
+    "title": "Cloudflare 提出 TEPD：把 tokenizer 和视觉编码器也拆出推理链路",
+    "sourceName": "Cloudflare Blog",
+    "sourceUrl": "https://blog.cloudflare.com/tepd-disaggregation",
+    "sourceDate": "2026-12-24",
+    "hook": "prefill-decode 分离不够用了，多模态模型还要再拆两层。",
+    "readMinutes": 3,
+    "bullets": [
+      "Cloudflare 在博客中提出 TEPD 拆分方案：在标准 prefill-decode 分离之外，进一步把 tokenizer 和视觉编码器拆成独立阶段。",
+      "其出发点是标准 prefill-decode 分离在规模化服务多模态 LLM 时表现不足。",
+      "拆分的目的是让请求路由更灵活，并提升整体吞吐。"
+    ],
+    "background": "大模型推理通常分两步：prefill 处理输入、decode 逐 token 生成。把这两步放到不同机器上跑，就是 prefill-decode 分离，已经是常见的推理架构优化。多模态模型多了图像编码和分词环节，Cloudflare 认为这两步也值得单独拆出来调度。",
+    "whyMatters": "如果你在自建或评估多模态推理服务，这条提供了一个新的拆分维度：不只是算力阶段可以分离，预处理阶段也可以独立扩缩容和路由。具体收益数字博客摘要里没有给出，值得读原文看吞吐与延迟口径。",
+    "evidence": "来源为 Cloudflare Blog 2026-12-24 文章《Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation》，摘要称标准 prefill-decode 分离在多模态规模化场景下不足。",
+    "tags": [
+      "推理架构",
+      "多模态",
+      "Cloudflare",
+      "吞吐优化"
+    ],
+    "threads": [
+      "models",
+      "devtools"
+    ],
+    "connections": [
+      {
+        "id": "d2026-12-24-s1",
+        "note": "同一天 Cloudflare 的另一篇博客谈 AI 驱动攻击让应急响应暴增，两条都来自 Cloudflare 的工程侧输出。"
+      }
+    ],
+    "concept": {
+      "term": "prefill-decode 分离（disaggregation）",
+      "definition": "把处理输入的 prefill 阶段和逐 token 生成的 decode 阶段部署到不同资源上，各自独立扩缩容。",
+      "example": "长提示词请求集中打满 prefill 机器时，decode 机器不受影响；TEPD 进一步把 tokenizer 和视觉编码器也拆成可独立调度的阶段。"
+    },
+    "recall": {
+      "question": "TEPD 相比标准 prefill-decode 分离多拆出了哪两个阶段？",
+      "answer": "tokenizer 和视觉编码器（vision encoder）。",
+      "hint": "想想多模态请求在进入 prefill 之前要先经过什么。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-25-s1",
+      "title": "Codex 拒绝用 MIDI、乐谱和代码创作原创音乐",
+      "sourceName": "github.com",
+      "sourceUrl": "https://github.com/openai/codex/issues/70477",
+      "sourceDate": "2026-12-25",
+      "oneLiner": "OpenAI 的 Codex 仓库出现一个高热度 issue（HN 420 分、178 条评论），标题称 Codex 现在拒绝通过 MIDI、记谱和代码来创作原创音乐。",
+      "detail": "这是来自 GitHub issue 的社区反馈，不是官方公告；具体触发条件和拒绝范围以 issue 原文为准。值得记一笔，因为它反映编码代理在「代码即创作媒介」场景下的策略边界。",
+      "tags": [
+        "Codex",
+        "编码代理",
+        "策略边界"
+      ],
+      "threads": [
+        "trust",
+        "devtools"
+      ]
+    },
+    {
+      "id": "d2026-12-25-s2",
+      "title": "dbshare.town：用 AT Protocol 分享 SQLite 数据库",
+      "sourceName": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/24/dbshare-town",
+      "sourceDate": "2026-12-25",
+      "oneLiner": "Alex Garcia 的 dbshare.town 支持通过 Bluesky 背后的 AT Protocol 发布 SQLite 数据库，并与 Datasette Lite 集成；运营者本人不需要托管共享文件。",
+      "detail": "这是 Datasette Advent 第 24 天的内容，Simon Willison 做了介绍视频。对想把 SQLite 文件公开分享又不想自建存储的开发者，这是一个轻量选项。",
+      "tags": [
+        "SQLite",
+        "Datasette",
+        "AT Protocol"
+      ],
+      "threads": [
+        "devtools"
+      ]
+    }
+  ]
+}

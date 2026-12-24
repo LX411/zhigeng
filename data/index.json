@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T02:38:42.764Z",
-  "latest": "2026-12-24",
+  "generatedAt": "2026-12-24T23:31:07.486Z",
+  "latest": "2026-12-25",
   "dates": [
     "2026-12-16",
     "2026-12-17",
@@ -10,7 +10,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
   ],
   "issues": [
     {
@@ -142,6 +143,21 @@
         "models"
       ],
       "sourceDate": "2026-12-22"
+    },
+    {
+      "date": "2026-12-25",
+      "issue": 10,
+      "masthead": "多模态推理的拆分术",
+      "deck": "Cloudflare 把 tokenizer 和视觉编码器也拆出去，给多模态推理加了一条新流水线。",
+      "leadId": "d2026-12-25-lead",
+      "leadTitle": "Cloudflare 提出 TEPD：把 tokenizer 和视觉编码器也拆出推理链路",
+      "leadHook": "prefill-decode 分离不够用了，多模态模型还要再拆两层。",
+      "leadKicker": "AI 基础设施 · Cloudflare",
+      "threads": [
+        "models",
+        "devtools"
+      ],
+      "sourceDate": "2026-12-24"
     }
   ]
 }
