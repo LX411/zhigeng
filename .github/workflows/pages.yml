@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Do not cancel an in-progress Daily issue workflow (same concurrency group).
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -26,5 +27,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Wait briefly for the Pages artifact
+        run: sleep 15
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Retry Pages deploy once if needed
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        run: sleep 20
+      - name: Retry Pages deploy
+        if: ${{ steps.deployment.outcome == 'failure' }}
         uses: actions/deploy-pages@v4
