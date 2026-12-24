@@ -8,3 +8,6 @@ data/candidates/
 
 # Local screenshots / browser artifacts
 docs/.tmp/
+
+# Wrangler local account cache
+.wrangler/
