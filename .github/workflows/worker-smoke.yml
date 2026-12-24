@@ -1,0 +1,20 @@
+name: Worker smoke
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check Worker secret shape and trigger it from GitHub's network
+        run: |
+          echo '--- diag ---'
+          curl -sS --max-time 30 https://zhigeng-cron.zhigeng-cron-628fd6b.workers.dev/diag
+          echo
+          echo '--- run ---'
+          curl -sS --max-time 45 -X POST https://zhigeng-cron.zhigeng-cron-628fd6b.workers.dev/run
+          echo
