@@ -4,7 +4,16 @@ on:
   schedule:
     # 23:30 UTC = 07:30 Asia/Shanghai
     - cron: '30 23 * * *'
+    # Fallback attempt later in the morning if the first cron did not run
+    # or did not produce today's digest. Existing issues are not regenerated.
+    - cron: '17 1 * * *'
   workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: 'Skip fetch/curate and only redeploy + send one notification'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -19,8 +28,9 @@ jobs:
   curate-and-deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://lx411.github.io/zhigeng/
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,12 +40,26 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Check whether today's issue already exists
+        id: coverage
+        if: ${{ inputs.deploy_only != true }}
+        run: |
+          target="$(TZ=Asia/Shanghai date +%F)"
+          if [ -f "data/digests/$target.json" ]; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+            echo "Issue $target already exists; skipping generation."
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Fetch candidates, ask DeepSeek to curate, validate, update index
+        if: ${{ steps.coverage.outputs.missing == 'true' }}
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: node scripts/daily.mjs
 
       - name: Commit today's issue if one was produced
+        if: ${{ steps.coverage.outputs.missing == 'true' }}
         run: |
           git config user.name "zhigeng-bot"
           git config user.email "zhigeng-bot@users.noreply.github.com"
@@ -54,11 +78,26 @@ jobs:
         with:
           path: .
 
+      # deploy-pages occasionally cannot see a just-uploaded artifact yet.
+      # Give the artifact API a moment, then retry once if needed.
+      - name: Wait briefly for the Pages artifact to become visible
+        run: sleep 20
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before retrying the Pages deploy
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        run: sleep 25
+
+      - name: Retry GitHub Pages deploy
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        uses: actions/deploy-pages@v4
 
       - name: Push a free ntfy notification to the phone
+        if: ${{ steps.coverage.outputs.missing == 'true' || inputs.deploy_only == true }}
         continue-on-error: true
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
