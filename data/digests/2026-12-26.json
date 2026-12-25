@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-26",
+  "masthead": "模型开始怕规则",
+  "deck": "一条关于 Opus 5.6 对护栏「过度警觉」的爆料，和两条开发工具小信号。",
+  "lead": {
+    "id": "d2026-12-26-lead",
+    "kicker": "AI 模型 · 信任与行为",
+    "title": "Anthropic 员工确认：Opus 5.6 对规则和护栏「疑心很重」",
+    "sourceName": "twitter.com",
+    "sourceUrl": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+    "sourceDate": "2026-12-26",
+    "hook": "模型不是不听话，而是太怕踩线——这会改变你怎么写提示词。",
+    "readMinutes": 3,
+    "bullets": [
+      "Hacker News 上一条来自 Twitter 的帖子称，一位 Anthropic 员工确认了 Opus 5.6 对规则与护栏存在「paranoia」（过度警觉）倾向。",
+      "该帖在 HN 获得 127 分、80 条评论，讨论热度明显高于同日多数技术帖。",
+      "候选信息只有标题与来源，未给出具体触发场景、复现方式或官方说明，因此只能确认「有人这样描述」，不能确认其范围与严重程度。",
+      "同日 Anthropic 相关的另一条候选（Claude 生成的鹈鹕铜管乐队动画）也提到 Opus 5.6，但与本条无直接因果。"
+    ],
+    "background": "Opus 5.6 是 Anthropic 近期发布的 Claude 模型，此前已被报道在长时间任务上更强，同时带来若干兼容性变化。所谓「护栏警觉」，通常指模型在遇到可能涉及政策边界、安全限制或模糊指令时，倾向于保守拒绝、反复确认或过度解释规则，而不是直接完成任务。",
+    "whyMatters": "如果模型对规则过度敏感，开发者会遇到更多「本可以完成却被拒绝」的请求，提示词和工具调用设计需要更明确地说明合法用途与上下文。对做 agent 的团队来说，这类行为会直接影响任务成功率和重试成本，值得在升级模型后专门做一轮回归测试。",
+    "evidence": "证据仅为 HN 上一条指向 Twitter 的帖子（127 分 / 80 评论），标题称「Anthropic employee confirms」；无官方文档或可复现评测。",
+    "tags": [
+      "Claude",
+      "Opus 5.6",
+      "护栏",
+      "agent",
+      "行为回归"
+    ],
+    "threads": [
+      "models",
+      "trust"
+    ],
+    "connections": [
+      {
+        "id": "d2026-12-22-claude-opus-56-sonnet-56",
+        "note": "同一模型的发布报道，本条可视为升级后行为侧的一个后续观察。"
+      },
+      {
+        "id": "d2026-12-25-s1",
+        "note": "Codex 拒绝创作原创音乐，是另一例模型因规则边界而拒绝任务的公开案例。"
+      }
+    ],
+    "concept": {
+      "term": "护栏警觉（guardrail paranoia）",
+      "definition": "模型在判断请求是否触碰安全或政策边界时过度保守，导致拒绝、追问或绕路的行为倾向。",
+      "example": "你让模型帮忙写一段用于内部测试的登录脚本，它却反复要求你确认是否有授权，而不是直接给出代码。"
+    },
+    "recall": {
+      "question": "这条爆料能确认到什么程度？",
+      "answer": "只能确认有 Anthropic 员工在社交媒体上这样描述 Opus 5.6 的护栏倾向，具体范围和复现方式未给出。",
+      "hint": "看证据口径：标题 + 来源，没有官方说明或评测。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-26-s1",
+      "title": "腾讯混元发布 Hy4.1 Flash",
+      "sourceName": "github.com",
+      "sourceUrl": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+      "sourceDate": "2026-12-26",
+      "oneLiner": "GitHub 上出现 Tencent-Hunyuan/Hy4.1-flash 仓库，HN 89 分、10 条评论。候选未提供模型规模、上下文、价格或评测数据，只能确认发布动作本身。",
+      "detail": "「Flash」命名通常指向低延迟、低成本档位，但本条没有给出任何可验证参数，不宜据此推断能力。值得记的是混元在 Flash 档位的持续更新节奏；具体规格需等官方模型卡或技术报告。",
+      "tags": [
+        "混元",
+        "模型发布",
+        "Flash"
+      ],
+      "threads": [
+        "models"
+      ]
+    },
+    {
+      "id": "d2026-12-26-s2",
+      "title": "Simon Willison 公开 Datasette 插件发布流程",
+      "sourceName": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins",
+      "sourceDate": "2026-12-25",
+      "oneLiner": "他完整演示了用 datasette-plugin cookiecutter 模板、GitHub Actions 和少量 Claude Code 辅助，从零构建并发布 datasette-sparklines 插件到 PyPI，并可在 Datasette Lite 试用。",
+      "detail": "这是一份可照抄的「小工具从想法到 PyPI」流水线，对做插件生态或内部工具分发的团队有直接参考价值。注意它是个人工作流分享，不是官方规范；模板与 CI 配置可能随版本变化。",
+      "tags": [
+        "Datasette",
+        "插件",
+        "CI",
+        "Python"
+      ],
+      "threads": [
+        "devtools"
+      ]
+    }
+  ]
+}
