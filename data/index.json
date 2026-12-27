@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-26T23:31:12.797Z",
-  "latest": "2026-12-27",
+  "generatedAt": "2026-12-27T23:31:26.408Z",
+  "latest": "2026-12-28",
   "dates": [
     "2026-12-16",
     "2026-12-17",
@@ -13,7 +13,8 @@
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28"
   ],
   "issues": [
     {
@@ -188,6 +189,21 @@
       "threads": [
         "models",
         "industry"
+      ],
+      "sourceDate": "2026-12-27"
+    },
+    {
+      "date": "2026-12-28",
+      "issue": 13,
+      "masthead": "给代理的护栏",
+      "deck": "DeepMind 为 Gemini 加上密码分析防护，编码代理正在改写技术债的账本。",
+      "leadId": "d2026-12-28-lead",
+      "leadTitle": "DeepMind 为 Gemini 增设专门的密码分析防护",
+      "leadHook": "模型越会写代码，越需要有人盯着它别顺手把加密拆了。",
+      "leadKicker": "AI 安全 · Google DeepMind",
+      "threads": [
+        "security",
+        "models"
       ],
       "sourceDate": "2026-12-27"
     }

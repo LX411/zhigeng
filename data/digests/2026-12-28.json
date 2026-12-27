@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-28",
+  "masthead": "给代理的护栏",
+  "deck": "DeepMind 为 Gemini 加上密码分析防护，编码代理正在改写技术债的账本。",
+  "lead": {
+    "id": "d2026-12-28-lead",
+    "kicker": "AI 安全 · Google DeepMind",
+    "title": "DeepMind 为 Gemini 增设专门的密码分析防护",
+    "sourceName": "Google DeepMind Blog",
+    "sourceUrl": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+    "sourceDate": "2026-12-27",
+    "hook": "模型越会写代码，越需要有人盯着它别顺手把加密拆了。",
+    "readMinutes": 3,
+    "bullets": [
+      "Google DeepMind 在官方博客发布题为「Dedicated cryptanalysis safeguards for Gemini」的文章，宣布为 Gemini 增加专门的密码分析防护措施。",
+      "标题与来源是当前可确认的全部信息：官方未在候选材料中给出防护的具体机制、覆盖范围或上线时间。",
+      "该条目出现在 2026-12-27 的 DeepMind 博客 RSS 中，属于官方一手发布，而非媒体转述。",
+      "结合此前 DeepMind 为 AI 代理引入实时安全监督的动作，可以看出其安全叙事正从「模型对齐」延伸到「具体高风险能力的分项管控」。"
+    ],
+    "background": "大模型在代码与数学上的能力提升，让它对密码学相关任务（分析、实现、寻找弱点）的辅助能力同步变强。这类能力本身是正当研究的一部分，但也可能被用于攻击或绕过保护。厂商因此开始为特定能力类别单独设置防护，而不是只依赖通用的安全策略。",
+    "whyMatters": "对开发者来说，这意味着调用 Gemini 做安全研究、逆向或加密相关工程时，可能遇到更细粒度的拒绝或限制，需要提前设计回退路径。对做安全产品的人来说，这也是一个信号：模型厂商开始把「密码分析」当作独立的风险面来治理，而不是笼统的「有害内容」。",
+    "evidence": "证据仅为 DeepMind 官方博客标题「Dedicated cryptanalysis safeguards for Gemini」（2026-12-27）；具体防护内容未在候选材料中披露，本文不做推断。",
+    "tags": [
+      "Gemini",
+      "密码学",
+      "AI 安全",
+      "护栏"
+    ],
+    "threads": [
+      "security",
+      "models"
+    ],
+    "connections": [
+      {
+        "id": "d2026-12-24-lead",
+        "note": "同一家实验室此前为 AI 代理引入实时安全监督，这条是把防护细化到密码分析这一具体能力。"
+      },
+      {
+        "id": "d2026-12-26-lead",
+        "note": "Anthropic 员工抱怨 Opus 5.6 对规则过度疑心，与 Gemini 新增专项防护形成「护栏加码」的对照。"
+      }
+    ],
+    "concept": {
+      "term": "能力专项防护（capability-specific safeguard）",
+      "definition": "针对某一类高风险能力单独设置的检测与限制，而不是依赖统一的安全策略。",
+      "example": "对密码分析类请求单独判定并限制，而普通代码补全不受影响。"
+    },
+    "recall": {
+      "question": "DeepMind 这次为 Gemini 增加的防护针对哪一类能力？",
+      "answer": "密码分析（cryptanalysis）。",
+      "hint": "看官方博客标题里的那个词。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-28-s1",
+      "title": "编码代理让技术债的账本变了",
+      "sourceName": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/27/hn-51072289",
+      "sourceDate": "2026-12-27",
+      "oneLiner": "Simon Willison 在 Hacker News 评论中说，重度使用编码代理后，他对技术债的容忍度大幅下降：重构一个方法并同步测试、文档和调用点，现在只是一条提示词，可以当支线任务跑完再评审。",
+      "detail": "过去积累技术债是用短期速度换长期成本，现在偿还成本被压到几分钟，这笔交易的性价比被改写。值得记的是这个观察来自实践者而非厂商，但它仍是个人经验，没有量化数据支撑。",
+      "tags": [
+        "技术债",
+        "编码代理",
+        "工程实践"
+      ],
+      "threads": [
+        "devtools"
+      ]
+    },
+    {
+      "id": "d2026-12-28-s2",
+      "title": "用静态站点托管 Git 仓库",
+      "sourceName": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/27/git-repos-static",
+      "sourceDate": "2026-12-27",
+      "oneLiner": "Alex Chan 借助 Git 的「dumb protocol」，把公开项目从 GitHub 迁到自己的静态托管：只读仓库可以用普通 HTTP 静态文件直接服务。",
+      "detail": "对想减少平台依赖、又不想维护 Git 服务器的个人和小团队，这是一条低成本路径。代价是只读、没有 push 和 issue 等协作功能，适合发布而非协作。",
+      "tags": [
+        "Git",
+        "静态托管",
+        "开源"
+      ],
+      "threads": [
+        "devtools"
+      ]
+    }
+  ]
+}
