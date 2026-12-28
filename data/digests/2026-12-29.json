@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-29",
+  "masthead": "凭据该换了",
+  "deck": "Mistral 披露泄露并要求轮换凭据；Linux man-pages 因缺钱停更。",
+  "lead": {
+    "id": "d2026-12-29-lead",
+    "kicker": "软件安全 · Mistral AI",
+    "title": "Mistral AI 披露泄露，要求用户轮换凭据",
+    "sourceName": "bleepingcomputer.com",
+    "sourceUrl": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach",
+    "sourceDate": "2026-12-29",
+    "hook": "安全事件里最该先做的一步，往往不是查原因，而是换钥匙。",
+    "readMinutes": 3,
+    "bullets": [
+      "BleepingComputer 报道，Mistral AI 披露了一起泄露事件。",
+      "报道称，Mistral AI 要求 Vibe Sandbox 用户轮换凭据。",
+      "报道标题把动作说得很直接：rotate creds after breach。",
+      "候选信息未给出泄露范围、时间线或受影响用户数量，需以官方通告为准。"
+    ],
+    "background": "凭据（credential）是访问服务的钥匙，比如 API key、token 或密码。一旦泄露，攻击者可能直接冒用身份访问资源；因此厂商在确认泄露后，通常会要求用户尽快更换凭据，并检查异常访问。",
+    "whyMatters": "对开发者来说，这类通告的价值不在「又出事了」，而在于提醒你把凭据轮换做成可执行的动作：知道哪些 key 在用、能快速吊销、能审计调用。若你或团队用过相关沙箱服务，应优先核对官方通告并轮换凭据。",
+    "evidence": "候选来源为 BleepingComputer，标题为「Mistral AI discloses breach, asks users to rotate credentials」，HN 138 points / 23 comments；细节以官方通告为准。",
+    "tags": [
+      "Mistral",
+      "凭据轮换",
+      "安全事件",
+      "沙箱"
+    ],
+    "threads": [
+      "security",
+      "trust"
+    ],
+    "connections": [
+      {
+        "id": "d2026-12-27-s1",
+        "note": "同属安全事件类信号：Blackboard 因安全事件全球服务中断，可对照看「披露—影响—响应」的差异。"
+      }
+    ],
+    "concept": {
+      "term": "凭据轮换（credential rotation）",
+      "definition": "在怀疑或确认凭据泄露后，吊销旧凭据并签发新凭据，使旧钥匙失效。",
+      "example": "把泄露的 API key 在控制台吊销，生成新 key，更新到密钥管理服务和 CI 配置中，再检查旧 key 的调用日志。"
+    },
+    "recall": {
+      "question": "Mistral AI 这次要求哪类用户轮换凭据？",
+      "answer": "Vibe Sandbox 用户。",
+      "hint": "看报道标题里的产品名。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-29-s1",
+      "title": "Linux man-pages 因缺乏资金停止维护",
+      "sourceName": "lwn.net",
+      "sourceUrl": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan",
+      "sourceDate": "2026-12-29",
+      "oneLiner": "LWN 邮件列表消息称，Linux man-pages 因缺乏资金不再维护；HN 460 points / 220 comments。",
+      "detail": "man-pages 是 Linux 手册页的重要来源，停更意味着文档更新可能滞后。对开发者和发行版维护者来说，这是基础设施层面的提醒：关键文档的维护同样需要资金与人力。候选只有标题，具体停更范围与后续安排需看原文。",
+      "tags": [
+        "Linux",
+        "文档",
+        "开源维护"
+      ],
+      "threads": [
+        "devtools",
+        "industry"
+      ]
+    },
+    {
+      "id": "d2026-12-29-s2",
+      "title": "GitHub 重构 DNS：更简单、更有韧性的栈",
+      "sourceName": "GitHub Blog",
+      "sourceUrl": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack",
+      "sourceDate": "2026-12-29",
+      "oneLiner": "GitHub 工程博客复盘内部 DNS 查询失败时根因难定位的问题，并介绍重构后的 DNS 栈。",
+      "detail": "DNS 故障的难点常在排查：解析器、权威服务器、记录同步系统都可能出问题。GitHub 把这次重构写成工程复盘，值得做基础设施的人读一读。候选摘要未给出具体架构细节与数据，需看原文。",
+      "tags": [
+        "GitHub",
+        "DNS",
+        "基础设施"
+      ],
+      "threads": [
+        "devtools"
+      ]
+    }
+  ]
+}
