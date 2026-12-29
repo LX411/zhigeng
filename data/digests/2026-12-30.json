@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-30",
+  "masthead": "双哈希碰撞与内核漏洞",
+  "deck": "MD5+SHA-1 首次碰撞，Linux 默认配置远程内存破坏，以及 AI 信任的两条裂缝",
+  "lead": {
+    "id": "d2026-12-30-lead",
+    "kicker": "软件安全 · 密码学",
+    "title": "MD5+SHA-1 与 MD5+SHA-0 首次碰撞被公开",
+    "sourceName": "github.com",
+    "sourceUrl": "https://github.com/kpdyer/dualcoll",
+    "sourceDate": "2026-12-30",
+    "hook": "两个哈希一起用，也不再是安全感的来源。",
+    "readMinutes": 3,
+    "bullets": [
+      "GitHub 上出现名为 dualcoll 的仓库，标题称其为 MD5+SHA-1 与 MD5+SHA-0 的首次碰撞。",
+      "该条目在 Hacker News 获得 127 分、13 条评论，说明社区已开始关注。",
+      "候选信息未给出碰撞构造方法、计算成本或是否经过同行评审，这些细节需以仓库原文为准。"
+    ],
+    "background": "MD5 与 SHA-1 单独都已被证明可构造碰撞，因此不少系统采用「双哈希」——同时计算两个摘要并要求都匹配——来延缓攻击。双哈希碰撞意味着要找到一对输入，让两个哈希同时相等，此前被认为难度显著更高。",
+    "whyMatters": "如果双哈希组合真的被攻破，依赖「MD5+SHA-1」做完整性校验或签名兼容的旧系统需要重新评估。对开发者而言，这是继续清理遗留哈希算法的又一个理由，而不是继续叠加弱算法。",
+    "evidence": "候选仅提供仓库标题与 HN 热度，未包含论文、成本或复现说明；具体结论应以仓库内容为准。",
+    "tags": [
+      "MD5",
+      "SHA-1",
+      "哈希碰撞",
+      "密码学"
+    ],
+    "threads": [
+      "security"
+    ],
+    "connections": [],
+    "concept": {
+      "term": "双哈希碰撞",
+      "definition": "找到两个不同输入，使它们在两个不同哈希函数下的摘要同时相等。",
+      "example": "构造两条消息 M 与 M'，使 MD5(M)=MD5(M') 且 SHA-1(M)=SHA-1(M')。"
+    },
+    "recall": {
+      "question": "为什么双哈希曾被当作缓解措施？",
+      "answer": "因为同时攻破两个独立哈希函数被认为比攻破单个更难。",
+      "hint": "想想攻击者需要同时满足两个约束。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-30-s1",
+      "title": "ConfusedTCP：Linux 默认配置远程内核内存破坏",
+      "sourceName": "openwall.com",
+      "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "sourceDate": "2026-12-30",
+      "oneLiner": "openwall 的 oss-security 列表出现一条题为「ConfusedTCP」的帖子，称 Linux 在默认配置下存在远程内核内存破坏问题，HN 获得 118 分。",
+      "detail": "内核级、默认配置、远程触发是三个高优先级关键词，值得跟进补丁与受影响版本。候选未给出 CVE 编号或修复状态，暂不宜下结论。",
+      "tags": [
+        "Linux",
+        "内核",
+        "漏洞"
+      ],
+      "threads": [
+        "security"
+      ]
+    },
+    {
+      "id": "d2026-12-30-s2",
+      "title": "Anthropic 隐私条款：安全审查标记可绕过训练退出",
+      "sourceName": "web.archive.org",
+      "sourceUrl": "https://web.archive.org/web/20261215104839/https://www.anthropic.com/legal/privacy",
+      "sourceDate": "2026-12-30",
+      "oneLiner": "一条指向 Anthropic 隐私政策存档的 HN 帖子称，账号被标记为安全审查时，训练退出（opt-out）会被忽略；该帖获得 92 分。",
+      "detail": "这是对法律文本的解读而非官方公告，措辞需谨慎。对把「退出训练」当作合规前提的团队，值得核对原文与适用条件。",
+      "tags": [
+        "隐私",
+        "训练数据",
+        "Anthropic"
+      ],
+      "threads": [
+        "trust"
+      ]
+    }
+  ]
+}
