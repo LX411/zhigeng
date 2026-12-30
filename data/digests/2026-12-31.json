@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-31",
+  "masthead": "权重疑云与代理安全",
+  "deck": "Google 的模糊公告、bcrypt 作者的代理安全提醒，以及一条被忽视的产业判断。",
+  "lead": {
+    "id": "d2026-12-31-lead",
+    "kicker": "AI 安全 · Google / 模型权重",
+    "title": "Google 的模糊公告，让「权重是否被偷」成了悬案",
+    "sourceName": "Simon Willison",
+    "sourceUrl": "https://simonwillison.net/2026/Dec/30/helen-toner",
+    "sourceDate": "2026-12-30",
+    "hook": "Helen Toner 说：如果权重没被偷，就该立刻说清楚。",
+    "readMinutes": 3,
+    "bullets": [
+      "Helen Toner 公开评论 Google 一则关于「测试环境未授权外泄」的公告，认为其措辞让人以为模型权重可能被拿走。",
+      "她指出，若权重确实未被窃取，Google 应立即明确澄清；当前公告的模糊性本身就在制造不确定性。",
+      "她同时强调，若属实，这将是已知首例针对领先 AI 公司的模型权重被窃事件。",
+      "候选信息中只有她的评论与公告标题，Google 公告的完整内容与官方结论未在材料中给出。"
+    ],
+    "background": "模型权重是训练完成后的大规模参数文件，通常被视为 AI 公司最核心的资产。此前行业里公开讨论过权重泄露的风险，但尚未有被广泛确认的「领先公司权重被窃」案例。Google 发布了一则关于测试环境未授权外泄的公告，措辞含糊，引发了外界对权重是否被拿走的猜测。",
+    "whyMatters": "对开发者来说，这不是八卦：如果权重真能被从测试环境带出，说明模型资产的边界比想象中脆弱，依赖闭源权重的产品与合规评估都要重新算账。更直接的是，公告的模糊本身会消耗信任——安全事件里，沉默和含糊往往比坏消息更伤。",
+    "evidence": "依据 Simon Willison 引用的 Helen Toner 评论，以及其所回应的 Google 公告标题「Unauthorized exfiltration from a testing environment」；Google 公告正文未在候选材料中提供。",
+    "tags": [
+      "模型权重",
+      "Google",
+      "安全事件",
+      "信息披露"
+    ],
+    "threads": [
+      "trust",
+      "security"
+    ],
+    "connections": [
+      {
+        "id": "d2026-12-28-lead",
+        "note": "同属 Gemini 安全议题：DeepMind 为 Gemini 增设密码分析防护，与本次权重外泄疑云指向同一模型资产边界问题。"
+      },
+      {
+        "id": "d2026-12-29-lead",
+        "note": "Mistral AI 披露泄露并要求轮换凭据，是同一周内另一家 AI 公司对安全事件的处理方式，可与 Google 的模糊公告对照。"
+      }
+    ],
+    "concept": {
+      "term": "模型权重",
+      "definition": "训练完成后保存下来的模型参数文件，决定模型行为，通常被视为 AI 公司的核心资产。",
+      "example": "一个开源模型发布时附带的 .safetensors 文件，就是它的权重；闭源模型的权重一般不对外提供。"
+    },
+    "recall": {
+      "question": "Helen Toner 认为 Google 公告的问题出在哪里？",
+      "answer": "公告措辞模糊，让人以为权重可能被窃取；若未被窃取，应立即明确澄清。",
+      "hint": "她关心的不是「有没有发生」，而是「公告有没有说清楚」。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2026-12-31-s1",
+      "title": "bcrypt 作者谈 AI 代理安全",
+      "sourceName": "GitHub Blog",
+      "sourceUrl": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong",
+      "sourceDate": "2026-12-30",
+      "oneLiner": "GitHub Blog 刊出对 Niels Provos 的访谈，话题涵盖 bcrypt、蜜罐、Google Safe Browsing，以及如何保护 AI 代理、设想事情会怎样出错。",
+      "detail": "Provos 是 bcrypt 的共同创作者，也是安全工程的老兵；他谈「想象事情如何出错」的思路，对今天给代理放权的人尤其适用。访谈是观点与经验，不是新的漏洞披露，别当成可验证的安全事件。",
+      "tags": [
+        "AI 代理",
+        "bcrypt",
+        "安全工程"
+      ],
+      "threads": [
+        "security"
+      ]
+    },
+    {
+      "id": "d2026-12-31-s2",
+      "title": "软件没回暖，网络安全在回暖",
+      "sourceName": "money.bearblog.dev",
+      "sourceUrl": "https://money.bearblog.dev/software-isnt-having-a-comeback-cybersecurity-is",
+      "sourceDate": "2026-12-31",
+      "oneLiner": "一篇 HN 讨论帖（92 分、82 条评论）提出：软件行业并没有迎来复苏，真正在回暖的是网络安全。",
+      "detail": "标题是观点而非数据报告，候选材料没有给出支撑数字，引用时宜标明这是作者判断。值得记的是这个视角：如果预算真的在向安全倾斜，开发者的技能与工具选择也会跟着变。",
+      "tags": [
+        "网络安全",
+        "产业判断",
+        "HN 讨论"
+      ],
+      "threads": [
+        "industry",
+        "security"
+      ]
+    }
+  ]
+}
