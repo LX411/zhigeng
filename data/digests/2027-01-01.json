@@ -1,0 +1,83 @@
+{
+  "date": "2027-01-01",
+  "masthead": "2.66T 开源权重登场",
+  "deck": "River-1-Base 把开放权重推到新量级，其余几条提醒我们：模型与钱、与规则的距离越来越近。",
+  "lead": {
+    "id": "d2027-01-01-lead",
+    "kicker": "AI 模型 · 开放权重",
+    "title": "River-1-Base：2.66 万亿参数的开源权重模型",
+    "sourceName": "river.ai",
+    "sourceUrl": "https://river.ai/river-1-base",
+    "sourceDate": "2027-01-01",
+    "hook": "开放权重第一次被推到 2.66T 参数这个量级，值得看一眼它到底开放了什么。",
+    "readMinutes": 3,
+    "bullets": [
+      "river.ai 发布了名为 River-1-Base 的模型，标题口径为「2.66T-parameter open-weight model」。",
+      "该条目在 Hacker News 上获得 431 points、95 comments，属于当日讨论度较高的模型发布。",
+      "候选信息只给出标题与来源，未提供许可证、训练数据、评测结果或权重获取方式等细节。",
+      "「open-weight」指权重可获取，并不等同于开源训练代码或数据，具体边界需以官方页面为准。"
+    ],
+    "background": "开放权重模型过去一年多在数十亿到数千亿参数区间竞争，参数规模本身常被当作能力与部署成本的代理指标。2.66T 这个数字把讨论推到了「超大模型是否也能开放」的层面，但参数量不等于可用性，也不等于许可宽松。",
+    "whyMatters": "对开发者来说，开放权重意味着可以自托管、微调和审计，但 2.66T 量级的推理与存储成本极高，实际落地更可能依赖量化、蒸馏或云端托管。看到这类发布时，先确认许可证、权重格式和可运行的硬件门槛，再谈能力。",
+    "evidence": "依据候选条目 [3]：标题「River-1-Base: 2.66T-parameter open-weight model」，来源 river.ai，HN 431 points / 95 comments；其余细节未在候选信息中给出。",
+    "tags": [
+      "开放权重",
+      "大模型",
+      "模型发布",
+      "推理成本"
+    ],
+    "threads": [
+      "models"
+    ],
+    "connections": [],
+    "concept": {
+      "term": "开放权重（open-weight）",
+      "definition": "模型训练完成后的参数文件可被公开下载或使用，但不必然附带训练数据、训练代码或宽松许可证。",
+      "example": "一个团队下载权重后在自有 GPU 上做量化推理，这属于使用开放权重；但如果许可证禁止商用，就不能直接用于商业产品。"
+    },
+    "recall": {
+      "question": "River-1-Base 的参数量是多少，候选信息是否给出了许可证细节？",
+      "answer": "2.66T 参数；候选信息未提供许可证、评测或权重获取方式等细节。",
+      "hint": "看标题里的数字，再看候选有没有摘要。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2027-01-01-s1",
+      "title": "Google 把同意当「减速带」，代价 10 亿美元",
+      "sourceName": "theguardian.com",
+      "sourceUrl": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+      "sourceDate": "2027-01-01",
+      "oneLiner": "《卫报》报道称，Google 在 AI 竞赛中把用户同意视为「speed bump」，相关事件被描述为一次 10 亿美元的误判。报道涉及学校场景下的 AI 与同意问题。",
+      "detail": "这条的价值在于它把「同意」从合规条款拉回到产品决策：当增长压力与隐私同意冲突时，组织会如何取舍。10 亿美元是报道口径，具体处罚或和解细节需以原文为准，不宜二次演绎。",
+      "tags": [
+        "隐私",
+        "同意",
+        "Google",
+        "AI 治理"
+      ],
+      "threads": [
+        "trust",
+        "industry"
+      ]
+    },
+    {
+      "id": "d2027-01-01-s2",
+      "title": "新晋众议员的政治献金与 Anthropic 人脉",
+      "sourceName": "github.com",
+      "sourceUrl": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
+      "sourceDate": "2027-01-01",
+      "oneLiner": "一个 GitHub 仓库整理称，每一位新当选的众议院民主党人都收到过来自 Anthropic 相关人士的竞选资金；该条目在 HN 获 297 points / 170 comments。",
+      "detail": "这是社区整理的数据集而非官方披露，结论依赖其统计口径与「相关人士」的定义。记这一条是因为它提示 AI 公司的政治网络正在成为可被公开审计的对象，但引用时应注明来源性质。",
+      "tags": [
+        "政治献金",
+        "Anthropic",
+        "数据整理"
+      ],
+      "threads": [
+        "industry",
+        "trust"
+      ]
+    }
+  ]
+}
