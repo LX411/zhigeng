@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T23:31:06.939Z",
-  "latest": "2027-01-01",
+  "generatedAt": "2027-01-01T23:31:09.323Z",
+  "latest": "2027-01-02",
   "dates": [
     "2026-12-16",
     "2026-12-17",
@@ -18,7 +18,8 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ],
   "issues": [
     {
@@ -266,6 +267,21 @@
       "leadKicker": "AI 模型 · 开放权重",
       "threads": [
         "models"
+      ],
+      "sourceDate": "2027-01-01"
+    },
+    {
+      "date": "2027-01-02",
+      "issue": 18,
+      "masthead": "内核搬进浏览器",
+      "deck": "一个把 Linux 内核编译成 WebAssembly 的新项目，以及模型与安全的两条边角信号",
+      "leadId": "d2027-01-02-lead",
+      "leadTitle": "unkernel：把 Linux 内核编译成 WebAssembly",
+      "leadHook": "不是模拟整台电脑，而是让内核以原生 WASM 直接处理系统调用。",
+      "leadKicker": "开发工具 · WebAssembly / Linux",
+      "threads": [
+        "devtools",
+        "security"
       ],
       "sourceDate": "2027-01-01"
     }

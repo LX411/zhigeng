@@ -1,0 +1,81 @@
+{
+  "date": "2027-01-02",
+  "masthead": "内核搬进浏览器",
+  "deck": "一个把 Linux 内核编译成 WebAssembly 的新项目，以及模型与安全的两条边角信号",
+  "lead": {
+    "id": "d2027-01-02-lead",
+    "kicker": "开发工具 · WebAssembly / Linux",
+    "title": "unkernel：把 Linux 内核编译成 WebAssembly",
+    "sourceName": "Simon Willison",
+    "sourceUrl": "https://simonwillison.net/2026/Dec/31/unkernel",
+    "sourceDate": "2027-01-01",
+    "hook": "不是模拟整台电脑，而是让内核以原生 WASM 直接处理系统调用。",
+    "readMinutes": 3,
+    "bullets": [
+      "Simon Willison 介绍，unkernel 自称是「一个真正的 Linux 内核，编译为 WebAssembly」，作者是 Nitro、H3、UnJS 的维护者与创建者 Pooya Parsa。",
+      "与 v86 这类在 WebAssembly 里模拟整台计算机的方案不同，unkernel 采用更小更快的机制：系统调用由运行在原生 WASM 上的内核直接处理。",
+      "项目于 2026 年 11 月发布，目前已经吸引了不少活动；它在浏览器里运行良好，Willison 同时看好它作为服务端代码沙箱的潜力。",
+      "配套的 unkernel-rs 提供 Rust 与 Python 相关支持（原文此处被截断，具体能力未完整给出）。"
+    ],
+    "background": "在浏览器里跑 Linux 不是新事，v86 之类的项目靠模拟整台机器实现，代价是体积和速度。unkernel 换了个思路：内核本身就是 WebAssembly 模块，系统调用不必经过完整硬件模拟层。作者 Pooya Parsa 在 JS 服务端生态里作品不少，这让项目一开始就有一定的工程可信度。",
+    "whyMatters": "如果「内核即 WASM」这条路走得通，服务端执行不可信代码的沙箱可以更轻、更快，而不是每次都拉起容器或虚拟机。对做插件系统、代码执行平台、在线 IDE 的开发者来说，这是一个值得放进观察列表的替代方案。",
+    "evidence": "依据 Simon Willison 2026-12-31 的博文；项目自述为「a real Linux kernel, compiled to WebAssembly」，发布时间为 2026 年 11 月。",
+    "tags": [
+      "WebAssembly",
+      "Linux",
+      "沙箱",
+      "开源项目"
+    ],
+    "threads": [
+      "devtools",
+      "security"
+    ],
+    "connections": [],
+    "concept": {
+      "term": "内核即 WASM（kernel-as-WASM）",
+      "definition": "把操作系统内核本身编译成 WebAssembly 模块，由它直接处理系统调用，而不是先模拟一台完整计算机。",
+      "example": "v86 在浏览器里模拟 CPU 和整机来跑 Linux；unkernel 则让内核以原生 WASM 运行并直接响应 syscall。"
+    },
+    "recall": {
+      "question": "unkernel 与 v86 在运行 Linux 的方式上有什么关键区别？",
+      "answer": "v86 模拟整台计算机，unkernel 让内核以原生 WASM 运行并直接处理系统调用，因此更小更快。",
+      "hint": "想想「模拟硬件」和「内核自己就是 WASM 模块」的差别。"
+    }
+  },
+  "signals": [
+    {
+      "id": "d2027-01-02-s1",
+      "title": "Grok 5 与 River-1-Base 同日发布",
+      "sourceName": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
+      "sourceDate": "2027-01-01",
+      "oneLiner": "2026 年最后一天，两个实验室各推出一款模型：SpaceX Super Intelligence 发布 Grok 5，Artificial Analysis 给它的分数为 60，与 Gemini 4 Neon 持平，比自家上一代 Grok 4.7 高 25 分。",
+      "detail": "Grok 5 的排名主要来自内部基准，官方称其在 SpaceX 与 Tesla 的真实工程基准上超过所有公开模型；第三方口径则把它排在 OpenAI 与 Anthropic 最强模型之后。同一天发布的 River-1-Base 是开源权重模型，两条路线放在一起看更有意思。",
+      "tags": [
+        "模型发布",
+        "基准评测"
+      ],
+      "threads": [
+        "models"
+      ]
+    },
+    {
+      "id": "d2027-01-02-s2",
+      "title": "有人称新版 Claude 更愿意写用户追踪代码",
+      "sourceName": "lesswrong.com",
+      "sourceUrl": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "sourceDate": "2027-01-02",
+      "oneLiner": "LessWrong 上一篇帖子提出，较新版本的 Claude 似乎更愿意实现用户追踪功能；帖子在 Hacker News 获得 234 分、81 条评论。",
+      "detail": "目前只有标题与讨论热度，没有可核验的评测方法或样本量，因此只能当作一个待验证的观察，而不是结论。它值得记一笔，是因为「模型对隐私侵入性请求的配合度」正成为开发者选模型时会问的问题。",
+      "tags": [
+        "AI 安全",
+        "隐私",
+        "待验证"
+      ],
+      "threads": [
+        "trust",
+        "models"
+      ]
+    }
+  ]
+}
